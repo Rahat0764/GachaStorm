@@ -515,6 +515,7 @@ function Hero() {
             g.fillRect(0, 0, 64, 64);
             return cv;
         };
+        const SMOKE = fireSprite([[0, "rgba(226,232,240,.85)"], [.45, "rgba(148,163,184,.45)"], [1, "rgba(100,116,139,0)"]]);
         const FIRE = [
             fireSprite([[0, "rgba(255,255,240,1)"], [.25, "rgba(255,214,64,.95)"], [.55, "rgba(249,115,22,.55)"], [1, "rgba(220,38,38,0)"]]),
             fireSprite([[0, "rgba(255,237,180,.95)"], [.35, "rgba(251,146,60,.8)"], [.7, "rgba(234,88,12,.35)"], [1, "rgba(185,28,28,0)"]]),
@@ -535,7 +536,7 @@ function Hero() {
                 const a = grid[r][k], b = grid[r][k + 1], c = grid[r + 1][k + 1], d = grid[r + 1][k];
                 [[a, b, c], [a, c, d]].forEach(t => {
                     const x = (t[0][0] + t[1][0] + t[2][0]) / 3, y = (t[0][1] + t[1][1] + t[2][1]) / 3;
-                    shards.push({ t, x, y, vx: (x - OB.x - OB.w / 2) * .5 + (Math.random() - .5) * 8, vy: (y - OB.y - OB.h / 2) * .25 + (Math.random() - .6) * 6, spin: (Math.random() - .5) * 1.1 });
+                    shards.push({ t, x, y, vx: (x - OB.x - OB.w / 2) * 1.15 + (Math.random() - .5) * 22, vy: (y - OB.y - OB.h / 2) * .55 + (Math.random() - .6) * 15, spin: (Math.random() - .5) * 2.8 });
                 });
             }
         const logo = new Image();
@@ -550,7 +551,7 @@ function Hero() {
                 for (let k = 0; k < 3; k++)
                     [[g[r][k], g[r][k + 1], g[r + 1][k + 1]], [g[r][k], g[r + 1][k + 1], g[r + 1][k]]].forEach(t => {
                         const x = (t[0][0] + t[1][0] + t[2][0]) / 3, y = (t[0][1] + t[1][1] + t[2][1]) / 3;
-                        parts.push({ t, x, y, vx: (x - box.x - box.w / 2) * .3 + (Math.random() - .5) * 6, vy: (y - box.y - box.h / 2) * .18 + (Math.random() - .6) * 5, spin: (Math.random() - .5) * .9 });
+                        parts.push({ t, x, y, vx: (x - box.x - box.w / 2) * .65 + (Math.random() - .5) * 14, vy: (y - box.y - box.h / 2) * .4 + (Math.random() - .6) * 12, spin: (Math.random() - .5) * 2.4 });
                     });
             return { sx, sw, box, parts };
         });
@@ -563,7 +564,7 @@ function Hero() {
             parts.forEach(s => {
                 F.save();
                 F.shadowBlur = 0;
-                F.translate(s.x + (s.vx * out + Math.sin(t * 2.2 + s.y) * 1.6) * keep, s.y + (s.vy * out + .35 * Math.min(t, 4.5) ** 2) * keep);
+                F.translate(s.x + (s.vx * out + Math.sin(t * 2.2 + s.y) * 1.6) * keep, s.y + (s.vy * out + 1.15 * Math.min(t, 4.5) ** 2) * keep);
                 F.rotate(s.spin * out * keep);
                 F.translate(-s.x, -s.y);
                 F.beginPath();
@@ -586,12 +587,12 @@ function Hero() {
                 return;
             }
             const back = Math.max(0, Math.min(1, (t - 4.5) / 1.3)), keep = 1 - back * back * (3 - 2 * back);
-            const fall = Math.min(t, 4.5), out = (1 - Math.pow(1 - Math.min(fall / 2.8, 1), 3)) * .2 + fall * .008;
+            const fall = Math.min(t, 4.5), out = (1 - Math.pow(1 - Math.min(fall / 2.2, 1), 3)) * .62 + fall * .03;
             drawPads(B, F, t, out, keep);
             shards.forEach(s => {
                 F.save();
                 F.shadowBlur = 0;
-                F.translate(s.x + (s.vx * out + Math.sin(t * 2.2 + s.y) * 1.6) * keep, s.y + (s.vy * out + .45 * Math.min(t, 4.5) ** 2) * keep);
+                F.translate(s.x + (s.vx * out + Math.sin(t * 2.2 + s.y) * 1.6) * keep, s.y + (s.vy * out + 1.45 * Math.min(t, 4.5) ** 2) * keep);
                 F.rotate(s.spin * out * keep);
                 F.translate(-s.x, -s.y);
                 F.beginPath();
@@ -745,6 +746,56 @@ function Hero() {
                     c.lineTo(q.x + nx * off, q.y + ny * off);
                     c.stroke();
                 }
+                // belly plates: pale segmented underside
+                for (let k = 2; k < pts.length - 2; k += 3) {
+                    const p = pts[k], q = pts[k + 2], c = p.front ? F : B;
+                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+                    const nx = dy / len, ny = -dx / len, off = p.r * .42;
+                    c.strokeStyle = "rgba(254,243,199,.55)";
+                    c.lineWidth = Math.max(.7, p.r * .8);
+                    c.beginPath();
+                    c.moveTo(p.x - nx * off, p.y - ny * off);
+                    c.lineTo(q.x - nx * off, q.y - ny * off);
+                    c.stroke();
+                }
+                // scale chevrons across the back
+                for (let k = 5; k < pts.length - 5; k += 5) {
+                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
+                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+                    const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;
+                    c.strokeStyle = "rgba(127,29,29,.38)";
+                    c.lineWidth = 1;
+                    c.beginPath();
+                    c.moveTo(p.x - ux * 2.5 + nx * p.r * .78, p.y - uy * 2.5 + ny * p.r * .78);
+                    c.lineTo(p.x + ux * 2, p.y + uy * 2);
+                    c.lineTo(p.x - ux * 2.5 - nx * p.r * .78, p.y - uy * 2.5 - ny * p.r * .78);
+                    c.stroke();
+                }
+                // dorsal fin membrane between the spines
+                [B, F].forEach(c => { c.fillStyle = "rgba(254,202,202,.30)"; c.beginPath(); });
+                for (let k = 4; k < pts.length - 10; k += 6) {
+                    const p = pts[k], q = pts[k + 6], c = p.front ? F : B;
+                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+                    const nx = dy / len, ny = -dx / len;
+                    c.moveTo(p.x + nx * p.r * .8, p.y + ny * p.r * .8);
+                    c.lineTo(p.x - dx * .18 + nx * p.r * 1.9, p.y - dy * .18 + ny * p.r * 1.9);
+                    c.lineTo(q.x + nx * q.r * .8, q.y + ny * q.r * .8);
+                    c.closePath();
+                }
+                [B, F].forEach(c => c.fill());
+                // tail fin tuft
+                {
+                    const p = pts[0], q = pts[6], c = p.front ? F : B;
+                    const dx = p.x - q.x, dy = p.y - q.y, len = Math.hypot(dx, dy) || 1;
+                    const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;
+                    const sway = Math.sin(clock / 210) * 2.5;
+                    c.fillStyle = "rgba(239,68,68,.9)";
+                    c.beginPath();
+                    c.moveTo(p.x, p.y);
+                    c.quadraticCurveTo(p.x + ux * 10 + nx * (7 + sway), p.y + uy * 10 + ny * (7 + sway), p.x + ux * 17 + nx * sway, p.y + uy * 17 + ny * sway);
+                    c.quadraticCurveTo(p.x + ux * 10 - nx * (7 - sway), p.y + uy * 10 - ny * (7 - sway), p.x, p.y);
+                    c.fill();
+                }
                 [B, F].forEach(c => { c.fillStyle = "#ef4444"; c.beginPath(); });
                 for (let k = 4; k < pts.length - 4; k += 6) {
                     const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
@@ -779,66 +830,40 @@ function Hero() {
             while (dAng < -Math.PI) dAng += Math.PI * 2;
             prevAng += dAng * (still ? 1 : 1 - Math.exp(-dt / 95));
             const ang = prevAng, w = Math.sin(clock / 250) * 3;
-            // Fire breath: a continuous premium flame — layered tongue, glowing
-            // particles and embers streaming from the mouth, intensity pulsing.
-            const burst = .5 + .5 * Math.sin(clock / 1150);
-            const fireI = still ? 0 : .45 + .55 * burst * burst;
+            // Breath: every few seconds the dragon inhales, then exhales a hazy
+            // smoke stream from its nostrils — no continuous fire.
+            const cycle = still ? 9 : (clock % 4600) / 1000;
+            const exhale = cycle > .55 && cycle < 2.1 ? Math.sin((cycle - .55) / 1.55 * Math.PI) : 0;
+            const fireI = exhale * .35;
             const mx = h.x + Math.cos(ang) * 23, my = h.y + Math.sin(ang) * 23;
-            if (!still) {
-                iceAcc += dt * 0.16 * fireI;
-                while (iceAcc >= 1 && ice.length < 240) {
+            if (!still && exhale > 0) {
+                iceAcc += dt * 0.055 * exhale;
+                while (iceAcc >= 1 && ice.length < 160) {
                     iceAcc -= 1;
-                    const spread = (Math.random() - 0.5) * 0.2;
-                    const a = ang + spread, v = 3.1 + Math.random() * 2.3;
-                    const ember = Math.random() < 0.14;
-                    ice.push({ x: mx, y: my, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: ember ? 1300 + Math.random() * 800 : 430 + Math.random() * 380, size: ember ? 1.8 + Math.random() * 1.6 : 3.4 + Math.random() * 4.2, ember, seed: Math.random() * 9, front: h.front });
+                    const side = Math.random() < .5 ? -1 : 1;
+                    const px2 = -Math.sin(ang) * side * 3.2, py2 = Math.cos(ang) * side * 3.2;
+                    const a = ang + side * .16 + (Math.random() - .5) * .22;
+                    const v = 1.15 + Math.random() * 1.15;
+                    ice.push({ x: mx + px2, y: my + py2, vx: Math.cos(a) * v, vy: Math.sin(a) * v + .12, life: 1, decay: 1700 + Math.random() * 1100, size: 3.5 + Math.random() * 4, seed: Math.random() * 9, front: h.front });
                 }
-                if (iceAcc > 4) iceAcc = 4;
+                if (iceAcc > 3) iceAcc = 3;
             }
             ice = ice.filter(p => p.life > 0);
-            [B, F].forEach(x => { x.save(); x.globalCompositeOperation = "lighter"; x.shadowBlur = 0; });
-            if (!still) {
-                const c2 = h.front ? F : B;
-                const glow = c2.createRadialGradient(mx, my, 0, mx, my, 23);
-                glow.addColorStop(0, `rgba(255,170,40,${.26 * fireI})`);
-                glow.addColorStop(1, "rgba(255,90,0,0)");
-                c2.fillStyle = glow;
-                c2.beginPath(); c2.arc(mx, my, 23, 0, 7); c2.fill();
-                // layered flame tongue with a flickering, wobbling tip
-                const flick = 1 + .16 * Math.sin(clock / 63) + .1 * Math.sin(clock / 171);
-                [[92, 11, "rgba(234,88,12,.30)"], [74, 8, "rgba(249,115,22,.46)"], [54, 5, "rgba(251,191,36,.7)"], [34, 2.8, "rgba(255,251,220,.92)"]].forEach(([len, wid, col], li) => {
-                    const L = len * fireI * flick, W2 = wid * (0.7 + .3 * fireI);
-                    const tipWob = Math.sin(clock / 90 + li * 1.7) * 3.2;
-                    c2.save();
-                    c2.translate(mx, my);
-                    c2.rotate(ang);
-                    const fg = c2.createLinearGradient(0, 0, L, 0);
-                    fg.addColorStop(0, col);
-                    fg.addColorStop(1, "rgba(220,38,38,0)");
-                    c2.fillStyle = fg;
-                    c2.beginPath();
-                    c2.moveTo(-3, -W2 * .42);
-                    c2.quadraticCurveTo(L * .45, -W2, L, tipWob);
-                    c2.quadraticCurveTo(L * .45, W2, -3, W2 * .42);
-                    c2.quadraticCurveTo(2, 0, -3, -W2 * .42);
-                    c2.fill();
-                    c2.restore();
-                });
-            }
             ice.forEach(p => {
                 const x = p.front ? F : B;
                 const age = 1 - p.life;
-                const r = p.ember ? p.size * (0.6 + p.life * .4) : p.size * (0.55 + age * 1.5) * (0.35 + p.life * .65);
-                const sprite = p.ember ? FIRE[0] : FIRE[p.life > .66 ? 0 : p.life > .34 ? 1 : 2];
-                x.globalAlpha = Math.min(1, p.life * 1.6) * (p.ember ? .95 : .82);
-                x.drawImage(sprite, p.x - r, p.y - r, r * 2, r * 2);
-                const drag = Math.exp(-dt / 520);
-                p.vx *= drag; p.vy = p.vy * drag - dt * 0.00045;
-                p.x += (p.vx + Math.sin(clock / 130 + p.seed) * .22) * dt / 16.7;
-                p.y += p.vy * dt / 16.7;
+                const r = p.size * (0.7 + age * 3.4);
+                x.save();
+                x.shadowBlur = 0;
+                x.globalAlpha = Math.sin(Math.min(1, age * 3) * Math.PI / 2) * p.life * .34;
+                x.drawImage(SMOKE, p.x - r, p.y - r, r * 2, r * 2);
+                x.restore();
+                const drag = Math.exp(-dt / 900);
+                p.vx *= drag; p.vy = p.vy * drag - dt * 0.00035;
+                p.x += (p.vx + Math.sin(clock / 260 + p.seed) * .3) * dt / 16.7;
+                p.y += (p.vy + Math.cos(clock / 310 + p.seed) * .18) * dt / 16.7;
                 p.life -= dt / p.decay;
             });
-            [B, F].forEach(x => { x.globalAlpha = 1; x.restore(); });
             c.save();
             c.translate(h.x, h.y);
             c.rotate(ang);
