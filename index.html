@@ -272,6 +272,38 @@ html.ready .nav>*,html.ready .tab,html.ready .help,html.ready .btn{transition:ba
 .nav>*:hover{color:var(--bolt)}
 html[data-theme="dark"] .tile:hover img{box-shadow:0 14px 28px rgba(0,0,0,.6)}
 }
+
+/* full-wide responsive: content fills the screen on every device, no empty sides */
+.wrap{width:100%}
+@media(min-width:641px) and (max-width:1023px){
+.wrap{max-width:none;padding-left:24px;padding-right:24px}
+.top{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.packs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gifts{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.pack{max-width:none}
+}
+@media(min-width:1024px){
+.wrap{max-width:none;padding-left:clamp(28px,4vw,64px);padding-right:clamp(28px,4vw,64px)}
+.top{margin-left:calc(-1 * clamp(28px,4vw,64px));margin-right:calc(-1 * clamp(28px,4vw,64px));padding-left:clamp(28px,4vw,64px);padding-right:clamp(28px,4vw,64px)}
+.brand{width:186px}
+.hero{max-width:min(720px,58vw)}
+.flow{height:clamp(386px,34vw,460px)!important}
+.flow .slab{width:clamp(266px,21vw,336px);left:calc(50% - clamp(133px,10.5vw,168px))}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:22px 18px}
+.packs{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
+.gifts{grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:16px}
+.pack{max-width:none}
+.box{padding:22px}
+.hd{margin-top:36px}
+.find{max-width:720px}
+.foot{max-width:none}
+}
+@media(min-width:1700px){
+.tiles{grid-template-columns:repeat(auto-fill,minmax(156px,1fr))}
+.hero{max-width:780px}
+}
 </style></head><body><div class="poster" aria-hidden="true"></div><div id="root"></div><script>const {useState,useEffect,useRef}=React;
 "use strict";
 const TRUST = ["Trusted Shop", "100% Safe", "24/7 Support", "Secured Delivery"];
