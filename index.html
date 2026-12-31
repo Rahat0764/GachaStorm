@@ -751,8 +751,8 @@ function Hero() {
                     const p = pts[k], q = pts[k + 2], c = p.front ? F : B;
                     const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
                     const nx = dy / len, ny = -dx / len, off = p.r * .42;
-                    c.strokeStyle = "rgba(254,243,199,.55)";
-                    c.lineWidth = Math.max(.7, p.r * .8);
+                    c.strokeStyle = "rgba(254,243,199,.36)";
+                    c.lineWidth = Math.max(.6, p.r * .6);
                     c.beginPath();
                     c.moveTo(p.x - nx * off, p.y - ny * off);
                     c.lineTo(q.x - nx * off, q.y - ny * off);
@@ -837,14 +837,14 @@ function Hero() {
             const fireI = exhale * .35;
             const mx = h.x + Math.cos(ang) * 23, my = h.y + Math.sin(ang) * 23;
             if (!still && exhale > 0) {
-                iceAcc += dt * 0.055 * exhale;
+                iceAcc += dt * 0.085 * exhale;
                 while (iceAcc >= 1 && ice.length < 160) {
                     iceAcc -= 1;
                     const side = Math.random() < .5 ? -1 : 1;
                     const px2 = -Math.sin(ang) * side * 3.2, py2 = Math.cos(ang) * side * 3.2;
                     const a = ang + side * .16 + (Math.random() - .5) * .22;
                     const v = 1.15 + Math.random() * 1.15;
-                    ice.push({ x: mx + px2, y: my + py2, vx: Math.cos(a) * v, vy: Math.sin(a) * v + .12, life: 1, decay: 1700 + Math.random() * 1100, size: 3.5 + Math.random() * 4, seed: Math.random() * 9, front: h.front });
+                    ice.push({ x: mx + px2, y: my + py2, vx: Math.cos(a) * v, vy: Math.sin(a) * v + .12, life: 1, decay: 1700 + Math.random() * 1100, size: 4.2 + Math.random() * 4.6, seed: Math.random() * 9, front: h.front });
                 }
                 if (iceAcc > 3) iceAcc = 3;
             }
@@ -855,7 +855,7 @@ function Hero() {
                 const r = p.size * (0.7 + age * 3.4);
                 x.save();
                 x.shadowBlur = 0;
-                x.globalAlpha = Math.sin(Math.min(1, age * 3) * Math.PI / 2) * p.life * .34;
+                x.globalAlpha = Math.sin(Math.min(1, age * 3) * Math.PI / 2) * p.life * .52;
                 x.drawImage(SMOKE, p.x - r, p.y - r, r * 2, r * 2);
                 x.restore();
                 const drag = Math.exp(-dt / 900);
