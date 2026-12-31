@@ -304,6 +304,11 @@ html[data-theme="dark"] .tile:hover img{box-shadow:0 14px 28px rgba(0,0,0,.6)}
 .tiles{grid-template-columns:repeat(auto-fill,minmax(156px,1fr))}
 .hero{max-width:780px}
 }
+
+/* wide showcase spread + full-width search */
+.flow{--spread:62%}
+@media(min-width:1024px){.flow{--spread:94%}.find{max-width:none}.hd{scroll-margin-top:96px}}
+@media(min-width:1600px){.flow{--spread:112%}}
 </style></head><body><div class="poster" aria-hidden="true"></div><div id="root"></div><script>const {useState,useEffect,useRef}=React;
 "use strict";
 const TRUST = ["Trusted Shop", "100% Safe", "24/7 Support", "Secured Delivery"];
@@ -453,7 +458,7 @@ function Showcase({ list, open }) {
             if (d > n / 2)
                 d -= n;
             const a = Math.abs(d);
-            return h("button", { key: g.id, className: "slab", tabIndex: d ? -1 : 0, onClick: () => d ? setI(k) : open(g), style: { transform: `translateX(${d * 62}%) scale(${1 - Math.min(a, 3) * .14}) rotate(${d * 4}deg)`, opacity: a > 2 ? 0 : 1, zIndex: 10 - a, pointerEvents: a > 2 ? "none" : "auto" } },
+            return h("button", { key: g.id, className: "slab", tabIndex: d ? -1 : 0, onClick: () => d ? setI(k) : open(g), style: { transform: `translateX(calc(${d} * var(--spread,62%))) scale(${1 - Math.min(a, 3) * .14}) rotate(${d * 4}deg)`, opacity: a > 2 ? 0 : 1, zIndex: 10 - a, pointerEvents: a > 2 ? "none" : "auto" } },
                 h("img", { src: CARD[g.id], alt: g.name }),
                 h("em", null, g.id === "valorant" ? "10-15min Delivery" : "\u26A1 Instant Topup"));
         })),
