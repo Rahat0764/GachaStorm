@@ -328,6 +328,11 @@ html[data-theme="dark"] .tile img{border:0;box-shadow:none;filter:drop-shadow(0 
 
 .flow{border:0;box-shadow:none;background:transparent}
 .flow-bg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent)}
+
+/* backdrop: single radial feather so every edge melts into the page, slightly stronger */
+.flow-bg{-webkit-mask-image:radial-gradient(ellipse 96% 92% at 50% 50%,#000 52%,transparent 76%);mask-image:radial-gradient(ellipse 96% 92% at 50% 50%,#000 52%,transparent 76%)}
+.flow-bg.on{opacity:.27}
+html[data-theme="dark"] .flow-bg.on{opacity:.39}
 </style></head><body><div class="poster" aria-hidden="true"></div><div id="root"></div><script>const {useState,useEffect,useRef}=React;
 "use strict";
 const TRUST = ["Trusted Shop", "100% Safe", "24/7 Support", "Secured Delivery"];
@@ -772,15 +777,15 @@ function Hero() {
             // particles and embers streaming from the mouth, intensity pulsing.
             const burst = .5 + .5 * Math.sin(clock / 1150);
             const fireI = still ? 0 : .45 + .55 * burst * burst;
-            const mx = h.x + Math.cos(ang) * 21, my = h.y + Math.sin(ang) * 21;
+            const mx = h.x + Math.cos(ang) * 23, my = h.y + Math.sin(ang) * 23;
             if (!still) {
                 iceAcc += dt * 0.16 * fireI;
                 while (iceAcc >= 1 && ice.length < 240) {
                     iceAcc -= 1;
-                    const spread = (Math.random() - 0.5) * 0.42;
-                    const a = ang + spread, v = 2.0 + Math.random() * 1.9;
+                    const spread = (Math.random() - 0.5) * 0.2;
+                    const a = ang + spread, v = 3.1 + Math.random() * 2.3;
                     const ember = Math.random() < 0.14;
-                    ice.push({ x: mx, y: my, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: ember ? 1500 + Math.random() * 900 : 620 + Math.random() * 520, size: ember ? 2.2 + Math.random() * 2 : 5 + Math.random() * 7, ember, seed: Math.random() * 9, front: h.front });
+                    ice.push({ x: mx, y: my, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: ember ? 1300 + Math.random() * 800 : 430 + Math.random() * 380, size: ember ? 1.8 + Math.random() * 1.6 : 3.4 + Math.random() * 4.2, ember, seed: Math.random() * 9, front: h.front });
                 }
                 if (iceAcc > 4) iceAcc = 4;
             }
@@ -788,14 +793,14 @@ function Hero() {
             [B, F].forEach(x => { x.save(); x.globalCompositeOperation = "lighter"; x.shadowBlur = 0; });
             if (!still) {
                 const c2 = h.front ? F : B;
-                const glow = c2.createRadialGradient(mx, my, 0, mx, my, 36);
-                glow.addColorStop(0, `rgba(255,170,40,${.34 * fireI})`);
+                const glow = c2.createRadialGradient(mx, my, 0, mx, my, 23);
+                glow.addColorStop(0, `rgba(255,170,40,${.26 * fireI})`);
                 glow.addColorStop(1, "rgba(255,90,0,0)");
                 c2.fillStyle = glow;
-                c2.beginPath(); c2.arc(mx, my, 36, 0, 7); c2.fill();
+                c2.beginPath(); c2.arc(mx, my, 23, 0, 7); c2.fill();
                 // layered flame tongue with a flickering, wobbling tip
                 const flick = 1 + .16 * Math.sin(clock / 63) + .1 * Math.sin(clock / 171);
-                [[58, 15, "rgba(234,88,12,.34)"], [46, 10.5, "rgba(249,115,22,.5)"], [34, 6.5, "rgba(251,191,36,.72)"], [22, 3.6, "rgba(255,251,220,.9)"]].forEach(([len, wid, col], li) => {
+                [[92, 11, "rgba(234,88,12,.30)"], [74, 8, "rgba(249,115,22,.46)"], [54, 5, "rgba(251,191,36,.7)"], [34, 2.8, "rgba(255,251,220,.92)"]].forEach(([len, wid, col], li) => {
                     const L = len * fireI * flick, W2 = wid * (0.7 + .3 * fireI);
                     const tipWob = Math.sin(clock / 90 + li * 1.7) * 3.2;
                     c2.save();
