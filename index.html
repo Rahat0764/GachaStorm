@@ -736,6 +736,12 @@ function Hero() {
                 [B, F].forEach(c => { c.shadowBlur = 0; c.lineCap = "round"; c.lineJoin = "round"; });
                 for (let k = 0; k < pts.length - 1; k++) {
                     const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
+                    c.strokeStyle = "rgba(69,10,10,.9)";
+                    c.lineWidth = p.r * 2 + 2.4;
+                    c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+                }
+                for (let k = 0; k < pts.length - 1; k++) {
+                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
                     c.strokeStyle = shade(p.i);
                     c.lineWidth = p.r * 2;
                     c.beginPath();
@@ -810,7 +816,7 @@ function Hero() {
                     const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
                     const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;
                     c.moveTo(p.x - ux * 4 + nx * p.r * .7, p.y - uy * 4 + ny * p.r * .7);
-                    c.lineTo(p.x - ux * 7 + nx * p.r * 1.85, p.y - uy * 7 + ny * p.r * 1.85);
+                    c.lineTo(p.x - ux * 9 + nx * p.r * 2.35, p.y - uy * 9 + ny * p.r * 2.35);
                     c.lineTo(p.x + ux * 3 + nx * p.r * .7, p.y + uy * 3 + ny * p.r * .7);
                     c.closePath();
                 }
@@ -824,7 +830,7 @@ function Hero() {
                     c.save();
                     c.translate(p.x, p.y);
                     c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
-                    [-3, 2, 7].forEach(x => line(c, [0, p.r * .6, 4 + swing, p.r + 6, x + 3 + swing, p.r + 11], 1.4, "#ef4444"));
+                    [-3, 2, 7].forEach(x => { line(c, [0, p.r * .6, 4 + swing, p.r + 6, x + 3 + swing, p.r + 11], 1.7, "#dc2626"); line(c, [x + 3 + swing, p.r + 11, x + 6 + swing, p.r + 14], 1.1, "#fff7ed"); });
                     c.restore();
                 });
             }
@@ -877,32 +883,54 @@ function Hero() {
             c.rotate(ang);
             if (Math.cos(ang) < 0)
                 c.scale(1, -1);
-            c.scale(0.82, 0.82);
+            c.scale(0.96, 0.96);
             const shape = (d, fill) => { c.fillStyle = fill; c.fill(new Path2D(d)); };
             const curve = (d, width, color) => { c.strokeStyle = color; c.lineWidth = width; c.lineCap = "round"; c.stroke(new Path2D(d)); };
-            // flowing mane
-            [`M-6 -8 Q-20 ${-18 + w} -36 ${-12 - w} Q-22 -9 -14 -3Z`, `M-8 -2 Q-24 ${-4 - w} -40 ${2 + w} Q-24 2 -12 4Z`, `M-7 5 Q-20 ${14 + w} -34 ${16 - w} Q-18 9 -8 9Z`].forEach(d => shape(d, "rgba(239,68,68,0.85)"));
-            // branched horns
-            curve("M0 -10 C-6 -22 -16 -26 -30 -27 M-12 -22 C-12 -28 -15 -31 -19 -34", 2.6, "#7f1d1d");
-            curve("M7 -11 C4 -20 -2 -25 -10 -30", 1.8, "#ef4444");
-            const skin = c.createLinearGradient(0, -14, 0, 13);
-            skin.addColorStop(0, "#fecaca");
-            skin.addColorStop(0.4, "#ef4444");
-            skin.addColorStop(1, "#991b1b");
-            shape("M-11 -8 C-5 -15 4 -16 10 -10 C16 -8 20 -12 26 -11 C32 -9 33 -4 29 -2 C23 0 15 -1 9 1 L-2 4 L-11 7Z", skin);
-            shape("M-8 5 C2 4 10 6 24 9 C20 14 10 15 2 13 C-4 12 -8 10 -10 7Z", skin);
-            if (fireI > 0) { c.save(); c.globalCompositeOperation = "lighter"; const mg = c.createRadialGradient(21, 2, 0, 21, 2, 11); mg.addColorStop(0, `rgba(255,220,120,${.85 * fireI})`); mg.addColorStop(.55, `rgba(249,115,22,${.55 * fireI})`); mg.addColorStop(1, "rgba(220,38,38,0)"); c.fillStyle = mg; c.beginPath(); c.ellipse(21, 2, 11, 5.5, 0, 0, 7); c.fill(); c.restore(); }
-            shape("M11 0 L13 5 L15 0Z M17 -0.5 L19 4 L21 -1Z M24 -1 L26 3 L28 -2Z M14 7 L16 3 L18 8Z M20 8 L22 4 L23 9Z", "#ffffff");
-            curve("M0 -9 Q6 -14 13 -8", 1.8, "#7f1d1d");
-            c.shadowColor = "#ffffff";
-            c.shadowBlur = 8;
-            shape("M2 -6 Q7 -10 12 -6 Q7 -3 2 -6Z", "#ffffff");
-            c.shadowBlur = 0;
-            shape("M7 -8.4 Q8.6 -6 7 -4 Q5.6 -6 7 -8.4Z", "#14062e");
-            shape("M26 -8 a1.4 1.4 0 1 0 0.1 0Z", "#14062e");
-            curve(`M25 -5 C34 ${-10 + w} 24 ${-24 - w} 6 ${-22 + w} S-20 ${-14 - w} -26 ${-20 + w}`, 1, "#ef4444");
-            curve(`M24 -2 C32 ${10 - w} 20 ${22 + w} 2 ${19 - w} S-22 ${16 + w} -30 ${22 - w}`, 1, "#ef4444");
-            curve(`M4 13 Q2 ${19 + w} -6 ${21 + w}`, 1.2, "#ef4444");
+            // layered flame mane, back to front
+            const maneCols = ["rgba(127,29,29,.95)", "rgba(185,28,28,.95)", "rgba(220,38,38,.95)", "rgba(248,113,113,.9)"];
+            [[-4,-13,-30,-26,-44,-18,-24,-8],[-7,-7,-34,-14,-48,-4,-26,0],[-8,0,-36,0,-50,10,-27,7],[-7,7,-30,16,-42,26,-22,12],[-3,11,-20,24,-30,34,-14,16]].forEach((m,i)=>{
+                shape(`M${m[0]} ${m[1]} Q${m[2]} ${m[3]+w} ${m[4]} ${m[5]-w} Q${m[6]} ${m[7]} ${m[0]-3} ${m[1]+5}Z`, maneCols[i%4]);
+            });
+            // ear fin
+            shape("M-6 -6 Q-20 -16 -27 -13 Q-18 -5 -19 2 Q-12 0 -7 3Z", "rgba(254,202,202,.75)");
+            curve("M-7 -5 Q-17 -11 -25 -12 M-8 -1 Q-16 -3 -19 1", .8, "rgba(185,28,28,.8)");
+            // branched golden horns with ridges
+            curve("M1 -11 C-5 -24 -15 -30 -31 -32 M-11 -25 C-11 -31 -14 -35 -19 -39 M-19 -29 C-22 -33 -27 -35 -32 -35", 3, "#92400e");
+            curve("M1 -11 C-5 -24 -15 -30 -31 -32", 1.4, "#fbbf24");
+            curve("M8 -12 C5 -22 -1 -28 -11 -34 M0 -24 C-2 -29 -6 -32 -11 -34", 2.2, "#b45309");
+            curve("M8 -12 C5 -22 -1 -28 -11 -34", 1, "#fde68a");
+            const skin = c.createLinearGradient(0, -16, 0, 15);
+            skin.addColorStop(0, "#ffe4e6");
+            skin.addColorStop(0.32, "#f87171");
+            skin.addColorStop(0.68, "#dc2626");
+            skin.addColorStop(1, "#7f1d1d");
+            // skull + snout with brow ridge
+            shape("M-13 -7 C-8 -16 2 -19 10 -13 C15 -10 19 -13 25 -12 C32 -11 35 -6 31 -3 C25 0 16 -1 9 1 L-3 5 L-13 8 C-16 3 -16 -2 -13 -7Z", skin);
+            shape("M-2 -14 Q7 -18 14 -12 Q6 -10 -2 -11Z", "rgba(254,226,226,.85)");
+            // cheek spikes
+            shape("M-11 1 L-22 5 L-11 7Z M-9 7 L-18 13 L-7 11Z", "#b91c1c");
+            // lower jaw + tongue
+            shape("M-9 5 C2 4 12 6 26 9 C23 15 12 17 2 15 C-5 13 -10 10 -11 7Z", skin);
+            shape("M8 8 Q17 7 24 10 Q17 13 9 12Z", "#be123c");
+            if (fireI > 0) { c.save(); c.globalCompositeOperation = "lighter"; const mg = c.createRadialGradient(22, 3, 0, 22, 3, 11); mg.addColorStop(0, `rgba(255,220,120,${.8 * fireI})`); mg.addColorStop(.55, `rgba(249,115,22,${.5 * fireI})`); mg.addColorStop(1, "rgba(220,38,38,0)"); c.fillStyle = mg; c.beginPath(); c.ellipse(22, 3, 11, 5.5, 0, 0, 7); c.fill(); c.restore(); }
+            // two rows of fangs
+            shape("M9 -1 L11.5 5 L14 -1Z M16 -1.5 L18.5 5.5 L21 -2Z M23 -2 L25.5 4 L28 -3Z", "#ffffff");
+            shape("M12 9 L14 3.5 L16 9.5Z M19 10 L21 4.5 L23 10Z", "#fff7ed");
+            // snout scales + nostril
+            curve("M14 -8 Q19 -10 24 -8 M15 -4 Q20 -6 26 -5 M6 -11 Q11 -13 16 -11", .9, "rgba(127,29,29,.55)");
+            shape("M27 -8.6 a1.7 1.7 0 1 0 .1 0Z", "#450a0a");
+            shape("M26.4 -9.2 a.6 .6 0 1 0 .1 0Z", "#fca5a5");
+            // fierce brow + glowing amber eye with slit pupil
+            curve("M-1 -10 Q7 -16 15 -9", 2.6, "#7f1d1d");
+            c.save(); c.shadowColor = "#f59e0b"; c.shadowBlur = 9;
+            shape("M1 -6.5 Q7 -11 13.5 -6.5 Q7 -2.5 1 -6.5Z", "#fbbf24");
+            c.restore();
+            shape("M7.2 -9.4 Q8.8 -6.5 7.2 -3.8 Q5.8 -6.5 7.2 -9.4Z", "#1c0a00");
+            shape("M5.6 -8.2 a1 1 0 1 0 .1 0Z", "#ffffff");
+            // long flowing whiskers + beard
+            curve(`M26 -5 C36 ${-12 + w} 26 ${-28 - w} 4 ${-26 + w} S-24 ${-16 - w} -34 ${-24 + w}`, 1.3, "#fca5a5");
+            curve(`M25 -1 C36 ${8 - w} 24 ${24 + w} 0 ${21 - w} S-26 ${18 + w} -36 ${26 - w}`, 1.3, "#f87171");
+            curve(`M6 14 Q3 ${22 + w} -8 ${25 + w} M12 14 Q12 ${21 - w} 4 ${26 + w}`, 1.4, "#dc2626");
             c.restore();
             schedule();
         };
