@@ -765,7 +765,7 @@ function Hero() {
                     const p = pts[k], q = pts[k + 2], c = p.front ? F : B;
                     const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
                     const nx = dy / len, ny = -dx / len, off = p.r * .42;
-                    c.strokeStyle = "rgba(254,243,199,.36)";
+                    c.strokeStyle = "rgba(254,243,199,.27)";
                     c.lineWidth = Math.max(.6, p.r * .6);
                     c.beginPath();
                     c.moveTo(p.x - nx * off, p.y - ny * off);
@@ -821,17 +821,43 @@ function Hero() {
                     c.closePath();
                 }
                 [B, F].forEach(c => c.fill());
-                [33, 98].forEach(idx => {
+                // Japanese dragon legs: two pairs, far leg darker, near leg detailed
+                // with thigh, shin, foot and four curved claws, paddling as it flies.
+                [30, 100].forEach(idx => {
                     const p = pts[SEG - idx], q = pts[SEG - idx + 1];
                     if (!p || !q)
                         return;
                     const c = p.front ? F : B;
-                    const swing = Math.sin(clock / 190 + idx) * 3;
-                    c.save();
-                    c.translate(p.x, p.y);
-                    c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
-                    [-3, 2, 7].forEach(x => { line(c, [0, p.r * .6, 4 + swing, p.r + 6, x + 3 + swing, p.r + 11], 1.7, "#dc2626"); line(c, [x + 3 + swing, p.r + 11, x + 6 + swing, p.r + 14], 1.1, "#fff7ed"); });
-                    c.restore();
+                    const ang2 = Math.atan2(q.y - p.y, q.x - p.x);
+                    const leg = (phase, sc, col, dark, ox, oy) => {
+                        const swing = Math.sin(clock / 230 + phase) * .38;
+                        c.save();
+                        c.translate(p.x, p.y);
+                        c.rotate(ang2);
+                        c.translate(ox, oy);
+                        c.scale(sc, sc);
+                        c.rotate(swing * .5);
+                        // thigh
+                        c.fillStyle = col;
+                        c.beginPath();
+                        c.moveTo(-4, p.r * .25);
+                        c.quadraticCurveTo(7, p.r * .5, 8, p.r + 7);
+                        c.quadraticCurveTo(3, p.r + 10, -1, p.r + 7);
+                        c.quadraticCurveTo(-5, p.r * .7, -4, p.r * .25);
+                        c.fill();
+                        // shin down to the foot
+                        line(c, [4, p.r + 8, 1 + swing * 7, p.r + 16], 4.2, col);
+                        line(c, [4, p.r + 8, 1 + swing * 7, p.r + 16], 1.6, dark);
+                        // foot with four toes + ivory claws
+                        const fx = 1 + swing * 7, fy = p.r + 16;
+                        [-7, -2.5, 2, 6.5].forEach((tx, ti) => {
+                            line(c, [fx, fy, fx + tx, fy + 4.5 - Math.abs(ti - 1.5)], 2.6, col);
+                            line(c, [fx + tx, fy + 4.5 - Math.abs(ti - 1.5), fx + tx * 1.35, fy + 8 - Math.abs(ti - 1.5)], 1.5, "#fff7ed");
+                        });
+                        c.restore();
+                    };
+                    leg(idx + 2.4, .82, "#991b1b", "#7f1d1d", -5, -2);
+                    leg(idx, 1, "#dc2626", "#f87171", 0, 0);
                 });
             }
             drawO(B, F, head);
@@ -927,6 +953,7 @@ function Hero() {
             c.restore();
             shape("M7.2 -9.4 Q8.8 -6.5 7.2 -3.8 Q5.8 -6.5 7.2 -9.4Z", "#1c0a00");
             shape("M5.6 -8.2 a1 1 0 1 0 .1 0Z", "#ffffff");
+            curve(`M12 -9 Q2 -17 -14 ${-19 + w} M13 -7 Q4 -13 -10 ${-14 - w}`, 1.6, "#fff7ed");
             // long flowing whiskers + beard
             curve(`M26 -5 C36 ${-12 + w} 26 ${-28 - w} 4 ${-26 + w} S-24 ${-16 - w} -34 ${-24 + w}`, 1.3, "#fca5a5");
             curve(`M25 -1 C36 ${8 - w} 24 ${24 + w} 0 ${21 - w} S-26 ${18 + w} -36 ${26 - w}`, 1.3, "#f87171");
