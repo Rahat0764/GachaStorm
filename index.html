@@ -734,6 +734,20 @@ function Hero() {
                     return `rgb(${c[0]},${c[1]},${c[2]})`;
                 };
                 [B, F].forEach(c => { c.shadowBlur = 0; c.lineCap = "round"; c.lineJoin = "round"; });
+                // flowing red ribbons trailing the body, like the reference art
+                [0, 1].forEach(rb => {
+                    for (let k = 6; k < pts.length - 8; k += 4) {
+                        const p = pts[k], q = pts[k + 4], c = p.front ? F : B;
+                        const wave = Math.sin(clock / 340 + k / 9 + rb * 2.4) * 9;
+                        const wave2 = Math.sin(clock / 340 + (k + 4) / 9 + rb * 2.4) * 9;
+                        c.strokeStyle = rb ? "rgba(220,38,38,.34)" : "rgba(185,28,28,.42)";
+                        c.lineWidth = 3.4 * (1 - k / pts.length) + .7;
+                        c.beginPath();
+                        c.moveTo(p.x + wave * .4, p.y + p.r + 5 + wave);
+                        c.lineTo(q.x + wave2 * .4, q.y + q.r + 5 + wave2);
+                        c.stroke();
+                    }
+                });
                 for (let k = 0; k < pts.length - 1; k++) {
                     const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
                     c.strokeStyle = "rgba(69,10,10,.9)";
@@ -765,7 +779,7 @@ function Hero() {
                     const p = pts[k], q = pts[k + 2], c = p.front ? F : B;
                     const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
                     const nx = dy / len, ny = -dx / len, off = p.r * .42;
-                    c.strokeStyle = "rgba(254,243,199,.27)";
+                    c.strokeStyle = "rgba(254,243,199,.45)";
                     c.lineWidth = Math.max(.6, p.r * .6);
                     c.beginPath();
                     c.moveTo(p.x - nx * off, p.y - ny * off);
@@ -919,7 +933,7 @@ function Hero() {
             const shape = (d, fill) => { c.fillStyle = fill; c.fill(new Path2D(d)); };
             const curve = (d, width, color) => { c.strokeStyle = color; c.lineWidth = width; c.lineCap = "round"; c.stroke(new Path2D(d)); };
             // layered flame mane, back to front
-            const maneCols = ["rgba(127,29,29,.95)", "rgba(185,28,28,.95)", "rgba(220,38,38,.95)", "rgba(248,113,113,.9)"];
+            const maneCols = ["rgba(254,243,199,.95)", "rgba(220,38,38,.95)", "rgba(255,251,235,.92)", "rgba(185,28,28,.95)"];
             [[-4,-13,-30,-26,-44,-18,-24,-8],[-7,-7,-34,-14,-48,-4,-26,0],[-8,0,-36,0,-50,10,-27,7],[-7,7,-30,16,-42,26,-22,12],[-3,11,-20,24,-30,34,-14,16]].forEach((m,i)=>{
                 shape(`M${m[0]} ${m[1]} Q${m[2]} ${m[3]+w} ${m[4]} ${m[5]-w} Q${m[6]} ${m[7]} ${m[0]-3} ${m[1]+5}Z`, maneCols[i%4]);
             });
@@ -927,10 +941,10 @@ function Hero() {
             shape("M-6 -6 Q-20 -16 -27 -13 Q-18 -5 -19 2 Q-12 0 -7 3Z", "rgba(254,202,202,.75)");
             curve("M-7 -5 Q-17 -11 -25 -12 M-8 -1 Q-16 -3 -19 1", .8, "rgba(185,28,28,.8)");
             // branched golden horns with ridges
-            curve("M1 -11 C-5 -24 -15 -30 -31 -32 M-11 -25 C-11 -31 -14 -35 -19 -39 M-19 -29 C-22 -33 -27 -35 -32 -35", 3, "#92400e");
-            curve("M1 -11 C-5 -24 -15 -30 -31 -32", 1.4, "#fbbf24");
-            curve("M8 -12 C5 -22 -1 -28 -11 -34 M0 -24 C-2 -29 -6 -32 -11 -34", 2.2, "#b45309");
-            curve("M8 -12 C5 -22 -1 -28 -11 -34", 1, "#fde68a");
+            curve("M1 -11 C-3 -28 -10 -42 -24 -54 M-8 -32 C-8 -39 -11 -45 -17 -50 M-15 -44 C-19 -49 -25 -52 -31 -52", 3.4, "#292524");
+            curve("M1 -11 C-3 -28 -10 -42 -24 -54", 1.3, "#78716c");
+            curve("M8 -12 C7 -27 2 -40 -8 -52 M3 -33 C0 -40 -4 -45 -10 -48", 2.6, "#44403c");
+            curve("M8 -12 C7 -27 2 -40 -8 -52", 1, "#a8a29e");
             const skin = c.createLinearGradient(0, -16, 0, 15);
             skin.addColorStop(0, "#ffe4e6");
             skin.addColorStop(0.32, "#f87171");
@@ -940,7 +954,7 @@ function Hero() {
             shape("M-13 -7 C-8 -16 2 -19 10 -13 C15 -10 19 -13 25 -12 C32 -11 35 -6 31 -3 C25 0 16 -1 9 1 L-3 5 L-13 8 C-16 3 -16 -2 -13 -7Z", skin);
             shape("M-2 -14 Q7 -18 14 -12 Q6 -10 -2 -11Z", "rgba(254,226,226,.85)");
             // cheek spikes
-            shape("M-11 1 L-22 5 L-11 7Z M-9 7 L-18 13 L-7 11Z", "#b91c1c");
+            shape("M-11 1 L-24 6 L-11 8Z M-9 7 L-20 15 L-7 12Z", "#fef3c7");
             // lower jaw + tongue
             shape("M-9 5 C2 4 12 6 26 9 C23 15 12 17 2 15 C-5 13 -10 10 -11 7Z", skin);
             shape("M8 8 Q17 7 24 10 Q17 13 9 12Z", "#be123c");
