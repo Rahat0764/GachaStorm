@@ -723,7 +723,7 @@ function Hero() {
                 const SEG = 150, STEP = 2.5, pts = [];
                 for (let i = SEG; i >= 0; i--) {
                     const p = at(head - i * STEP);
-                    pts.push({ x: p.x, y: p.y, front: p.front, i, r: 1 + 6.2 * Math.pow(1 - i / SEG, 0.6) });
+                    pts.push({ x: p.x, y: p.y, front: p.front, i, r: 1.5 + 7.8 * Math.pow(1 - i / SEG, 0.55) });
                 }
                 const shade = (i) => {
                     const u = 1 - i / SEG;
@@ -846,18 +846,18 @@ function Hero() {
                         c.quadraticCurveTo(-5, p.r * .7, -4, p.r * .25);
                         c.fill();
                         // shin down to the foot
-                        line(c, [4, p.r + 8, 1 + swing * 7, p.r + 16], 4.2, col);
+                        line(c, [4, p.r + 8, 1 + swing * 7, p.r + 16], 5.2, col);
                         line(c, [4, p.r + 8, 1 + swing * 7, p.r + 16], 1.6, dark);
                         // foot with four toes + ivory claws
                         const fx = 1 + swing * 7, fy = p.r + 16;
                         [-7, -2.5, 2, 6.5].forEach((tx, ti) => {
-                            line(c, [fx, fy, fx + tx, fy + 4.5 - Math.abs(ti - 1.5)], 2.6, col);
+                            line(c, [fx, fy, fx + tx, fy + 4.5 - Math.abs(ti - 1.5)], 3.2, col);
                             line(c, [fx + tx, fy + 4.5 - Math.abs(ti - 1.5), fx + tx * 1.35, fy + 8 - Math.abs(ti - 1.5)], 1.5, "#fff7ed");
                         });
                         c.restore();
                     };
-                    leg(idx + 2.4, .82, "#991b1b", "#7f1d1d", -5, -2);
-                    leg(idx, 1, "#dc2626", "#f87171", 0, 0);
+                    leg(idx + 2.4, 1.28, "#991b1b", "#7f1d1d", -6, -2);
+                    leg(idx, 1.62, "#dc2626", "#f87171", 0, 0);
                 });
             }
             drawO(B, F, head);
