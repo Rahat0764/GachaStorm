@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gacha Storm: Game Top-Up Price List</title><meta name="claude:search" content="A game top-up price list for Gacha Storm. Search games, pick a server or method, see BDT prices and order on WhatsApp. Glass-style storm theme with a dragon logo."><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script><style>*{box-sizing:border-box}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8fafc"><script>try{document.documentElement.dataset.theme=localStorage.getItem("gacha-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add("ready")))</script><title>Gacha Storm: Game Top-Up Price List</title><meta name="claude:search" content="A game top-up price list for Gacha Storm. Search games, pick a server or method, see BDT prices and order on WhatsApp. Glass-style storm theme with a dragon logo."><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script><style>*{box-sizing:border-box}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
 :root{padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:#000;color:#f7f5ea;font-family:Outfit,system-ui,sans-serif;min-height:100vh}
 .wrap{max-width:900px;margin:auto;padding:0 14px calc(96px + env(safe-area-inset-bottom,0px))}
@@ -123,6 +123,62 @@ body,.sheet{color:#111827}
 .core i{position:absolute;inset:25px;border-radius:50%;border:3px solid transparent;border-top-color:#9fe8ff;border-bottom-color:#9fe8ff55;animation:spin .9s linear infinite}.core i:nth-child(2){inset:12px;animation-duration:1.3s;animation-direction:reverse}.core i:nth-child(3){inset:0;border-width:1px;animation-duration:1.8s}
 .portal b{font-size:24px;text-transform:uppercase;font-weight:900}.portal small{color:#a9b0bd}
 @keyframes spin{to{rotate:360deg}}@keyframes zoom{from{scale:.2;opacity:0}}@keyframes fade{from{opacity:0}}
+
+/* smooth dark/light theme */
+body{background:#f8fafc}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 1s ease}
+body::before{background:radial-gradient(60vw 45vh at 0% 8%,#dbeafe,transparent 70%),radial-gradient(60vw 45vh at 100% 45%,#ffe4ec,transparent 70%),radial-gradient(70vw 45vh at 20% 100%,#e2e8f0,transparent 70%)}
+body::after{background:radial-gradient(60vw 45vh at 0% 8%,rgba(29,78,216,.28),transparent 70%),radial-gradient(60vw 45vh at 100% 45%,rgba(220,38,38,.16),transparent 70%),radial-gradient(70vw 45vh at 20% 100%,rgba(14,116,144,.22),transparent 70%);opacity:0}
+html[data-theme="dark"] body::before{opacity:0}
+html[data-theme="dark"] body::after{opacity:1}
+html.ready *{transition-property:background-color,color,border-color,box-shadow,fill,stroke;transition-duration:.95s;transition-timing-function:ease}
+html.ready .track{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+html.ready .slab{transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .75s ease,background-color .95s ease,color .95s ease,border-color .95s ease,box-shadow .95s ease;will-change:transform}
+html.ready .tile,html.ready .gifts button,html.ready .row,html.ready .pk,html.ready .buy,html.ready .more,html.ready .qty button{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .95s ease,color .95s ease,border-color .95s ease,box-shadow .95s ease}
+html.ready .portal{transition:opacity .4s,scale .4s}
+html.ready .dots button{transition:width .35s ease,background-color .95s ease}
+html.ready .brand img,html.ready .mark{transition:filter .95s ease}
+.top-actions{display:flex;align-items:center;gap:8px}
+.theme-btn{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:99px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.55);color:#111827;box-shadow:0 6px 22px rgba(15,23,42,.09);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+html.ready .theme-btn{transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .95s ease,color .95s ease,border-color .95s ease,box-shadow .95s ease}
+.theme-btn:active{transform:scale(.9) rotate(-14deg)}
+.theme-btn svg{animation:themeIcon .55s cubic-bezier(.22,1,.36,1)}
+@keyframes themeIcon{from{transform:rotate(-70deg) scale(.5);opacity:0}}
+@media(max-width:420px){.brand{width:116px}.help{padding:8px 9px;font-size:12px}}
+html[data-theme="dark"]{color-scheme:dark;background:#070a12}
+html[data-theme="dark"] body{background:#070a12;color:#f1f5f9}
+html[data-theme="dark"] .top,html[data-theme="dark"] .search,html[data-theme="dark"] .tab,html[data-theme="dark"] .card,html[data-theme="dark"] .item,html[data-theme="dark"] .glass,html[data-theme="dark"] .help,html[data-theme="dark"] .pays li,html[data-theme="dark"] .dock,html[data-theme="dark"] .sheet,html[data-theme="dark"] .theme-btn{background:rgba(17,24,39,.72);border-color:rgba(255,255,255,.14);box-shadow:0 6px 22px rgba(0,0,0,.45);color:#f1f5f9}
+html[data-theme="dark"] .low{--line:#334155;--sub:#cbd5e1;--bolt:#60a5fa;color:#f1f5f9}
+html[data-theme="dark"] .find,html[data-theme="dark"] .gifts button,html[data-theme="dark"] .box,html[data-theme="dark"] .pk,html[data-theme="dark"] .bs,html[data-theme="dark"] .bar,html[data-theme="dark"] .nav{background:#111827;color:#f1f5f9;border-color:#334155}
+html[data-theme="dark"] .row{background:#1e293b;color:#f1f5f9;border-color:#334155}
+html[data-theme="dark"] .acc input,html[data-theme="dark"] .acc select{background:#0f172a;color:#f1f5f9}
+html[data-theme="dark"] .acc label{border-color:#334155;color:#cbd5e1}
+html[data-theme="dark"] .qty{background:#1e293b}
+html[data-theme="dark"] .qty button{background:#334155;color:#fff}
+html[data-theme="dark"] .x{background:#334155;color:#fff}
+html[data-theme="dark"] .chip{color:#cbd5e1;border-color:#334155}
+html[data-theme="dark"] .pb b{color:#f1f5f9}
+html[data-theme="dark"] .btn,html[data-theme="dark"] .tab[aria-pressed="true"],html[data-theme="dark"] .fab,html[data-theme="dark"] .count{background:#dc2626;color:#fff;border-color:#dc2626}
+html[data-theme="dark"] .dock [aria-current="page"]{background:#dc2626;color:#fff}
+html[data-theme="dark"] .nav>*{color:#cbd5e1}
+html[data-theme="dark"] .nav>:active{background:#1e293b;color:#93c5fd}
+html[data-theme="dark"] .sec>p,html[data-theme="dark"] .foot a,html[data-theme="dark"] .foot li button,html[data-theme="dark"] .dock>*{color:#cbd5e1}
+html[data-theme="dark"] .item strong,html[data-theme="dark"] .motto,html[data-theme="dark"] .item h3,html[data-theme="dark"] .name,html[data-theme="dark"] .slab b{color:#f1f5f9}
+html[data-theme="dark"] .sec h2::after{background:#dc2626}
+html[data-theme="dark"] .slide{color:#f1f5f9;background:linear-gradient(120deg,rgba(30,41,59,.95),rgba(15,23,42,.85))}
+html[data-theme="dark"] .dots button{background:#475569}
+html[data-theme="dark"] .dots button[aria-current="true"]{background:#f1f5f9}
+html[data-theme="dark"] .thumb{background:#1e293b;color:#e2e8f0}
+html[data-theme="dark"] .sheet .glass{background:#1e293b;border-color:#334155}
+html[data-theme="dark"] .sheet::backdrop,html[data-theme="dark"] .bs::backdrop{background:rgba(0,0,0,.65)}
+html[data-theme="dark"] .search::placeholder,html[data-theme="dark"] .find::placeholder{color:#94a3b8}
+html[data-theme="dark"] .foot{border-color:#334155}
+html[data-theme="dark"] :focus-visible{outline-color:#93c5fd}
+html[data-theme="dark"] .text-white{color:#e2e8f0}
+html[data-theme="dark"] .item small{color:#4ade80}
+html[data-theme="dark"] .item small.out{color:#f87171}
+html[data-theme="dark"] .brand img,html[data-theme="dark"] .mark{filter:drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(255,255,255,.45))}
+@media(prefers-reduced-motion:reduce){body::before,body::after{transition:none}}
 </style></head><body><div class="poster" aria-hidden="true"></div><div id="root"></div><script>const {useState,useEffect,useRef}=React;
 "use strict";
 const TRUST = ["Trusted Shop", "100% Safe", "24/7 Support", "Secured Delivery"];
@@ -279,7 +335,8 @@ function Hero() {
     useEffect(() => {
         const B = back.current.getContext("2d"), F = front.current.getContext("2d");
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let raf = 0, born = 0, bolts = [], key = "", path = [], total = 1;
+        let raf = 0, born = -3400, bolts = [], key = "", path = [], total = 1;
+        let clock = 0, last = 0, prevAng = null, iceAcc = 0, visible = true, running = true;
         let ice = [];
         const oImg = new Image();
         oImg.src = O_IMG;
@@ -434,63 +491,108 @@ function Hero() {
             return pts;
         };
         const draw = (ms) => {
+            const dt = last ? Math.min(50, Math.max(0, ms - last)) : 16.7;
+            last = ms;
+            if (!still)
+                clock += dt;
             build();
             [B, F].forEach(c => { c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 400, 200); c.shadowColor = "#b91c1c"; c.shadowBlur = 4; c.globalAlpha = 1; });
             { // lightning running around the thunder's dark outline
-                const P = [[217.9, 65.3], [212.3, 65.3], [210.1, 67.0], [196.1, 91.0], [196.1, 96.6], [197.8, 97.2], [196.1, 100.6], [196.6, 107.8], [201.1, 108.4], [198.3, 119.0], [198.3, 124.6], [205.0, 125.2], [205.0, 123.0], [209.0, 119.6], [217.9, 103.9], [217.9, 98.3], [216.2, 97.8], [218.5, 93.8], [217.9, 87.1], [214.0, 86.6], [217.9, 72.0]], t = still ? 0 : ms / 1000;
-                const trace = () => { F.beginPath(); P.forEach((p, i) => { const j = still ? 0 : (Math.random() - .5) * 1.4; i ? F.lineTo(p[0] + j, p[1] + j) : F.moveTo(p[0], p[1]); }); F.closePath(); };
+                const P = [[217.9, 65.3], [212.3, 65.3], [210.1, 67.0], [196.1, 91.0], [196.1, 96.6], [197.8, 97.2], [196.1, 100.6], [196.6, 107.8], [201.1, 108.4], [198.3, 119.0], [198.3, 124.6], [205.0, 125.2], [205.0, 123.0], [209.0, 119.6], [217.9, 103.9], [217.9, 98.3], [216.2, 97.8], [218.5, 93.8], [217.9, 87.1], [214.0, 86.6], [217.9, 72.0]], t = still ? 0 : clock / 1000;
+                const trace = () => { F.beginPath(); P.forEach((p, i) => { i ? F.lineTo(p[0], p[1]) : F.moveTo(p[0], p[1]); }); F.closePath(); };
                 const len = P.reduce((s, p, i) => s + Math.hypot(p[0] - P[(i + 1) % P.length][0], p[1] - P[(i + 1) % P.length][1]), 0);
-                F.save(); F.lineJoin = "round"; F.lineCap = "round"; F.shadowColor = "#38bdf8"; F.shadowBlur = 14;
-                F.strokeStyle = "#7dd3fc"; F.lineWidth = 1; F.globalAlpha = Math.sin(t * 23) * Math.sin(t * 7) > .2 ? .9 : .25; trace(); F.stroke();
+                F.save(); F.lineJoin = "round"; F.lineCap = "round"; F.shadowColor = "#38bdf8"; F.shadowBlur = 8;
+                F.strokeStyle = "#7dd3fc"; F.lineWidth = 1; F.globalAlpha = .55 + .35 * Math.sin(t * 9) * Math.sin(t * 3.7); trace(); F.stroke();
                 F.globalAlpha = 1; F.setLineDash([len * .3, len * .7]); F.lineDashOffset = -t * len * .8;
                 F.lineWidth = 2.6; trace(); F.stroke(); F.strokeStyle = "#fff"; F.lineWidth = 1.1; F.stroke();
                 F.restore();
             }
-            if (ms - born > 2400) {
-                born = ms;
+            if (clock - born > 3400) {
+                born = clock;
                 bolts = [bolt(30, 10), bolt(372, 390)];
             }
-            const flash = still ? 0 : 1 - (ms - born) / 350;
+            const flash = still ? 0 : Math.pow(Math.max(0, 1 - (clock - born) / 750), 2);
             if (flash > 0)
                 bolts.forEach(p => line(B, p, 1, `rgba(248,113,113,${flash * 0.55})`));
-            const head = still ? total * 0.42 : ms * 0.085;
-            for (let i = 120; i >= 1; i--) {
-                const d = head - i * 3.1, p = at(d), q = at(d + 3.1), c = p.front ? F : B;
-                const r = 1 + 6.2 * Math.pow(1 - i / 120, 0.6);
-                c.save();
-                c.translate(p.x, p.y);
-                c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
-                if (i % 5 === 0) {
-                    c.fillStyle = "#ef4444";
-                    c.beginPath();
-                    c.moveTo(-4, -r * 0.7);
-                    c.lineTo(-7, -r * 1.8);
-                    c.lineTo(3, -r * 0.7);
-                    c.fill();
+            const head = still ? total * 0.42 : clock * 0.085;
+            {
+                const SEG = 150, STEP = 2.5, pts = [];
+                for (let i = SEG; i >= 0; i--) {
+                    const p = at(head - i * STEP);
+                    pts.push({ x: p.x, y: p.y, front: p.front, i, r: 1 + 6.2 * Math.pow(1 - i / SEG, 0.6) });
                 }
-                if (i === 26 || i === 78)
-                    [-3, 2, 7].forEach(x => line(c, [0, r * 0.6, 4, r + 6, x + 3, r + 11], 1.4, "#ef4444"));
-                const g = c.createLinearGradient(0, -r, 0, r);
-                g.addColorStop(0, "#fecaca");
-                g.addColorStop(0.45, "#dc2626");
-                g.addColorStop(1, "#7f1d1d");
-                c.fillStyle = g;
-                c.beginPath();
-                c.arc(0, 0, r, 0, 7);
-                c.fill();
-                c.shadowBlur = 0;
-                line(c, [-1, -r * 0.6, 2, 0, -1, r * 0.6], 0.6, "#ffffff55");
-                c.restore();
+                const shade = (i) => {
+                    const u = 1 - i / SEG;
+                    const mix = (a, b, k) => Math.round(a + (b - a) * k);
+                    const c = u < .55
+                        ? [mix(127, 220, u / .55), mix(29, 38, u / .55), mix(29, 38, u / .55)]
+                        : [mix(220, 248, (u - .55) / .45), mix(38, 113, (u - .55) / .45), mix(38, 113, (u - .55) / .45)];
+                    return `rgb(${c[0]},${c[1]},${c[2]})`;
+                };
+                [B, F].forEach(c => { c.shadowBlur = 0; c.lineCap = "round"; c.lineJoin = "round"; });
+                for (let k = 0; k < pts.length - 1; k++) {
+                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
+                    c.strokeStyle = shade(p.i);
+                    c.lineWidth = p.r * 2;
+                    c.beginPath();
+                    c.moveTo(p.x, p.y);
+                    c.lineTo(q.x, q.y);
+                    c.stroke();
+                }
+                for (let k = 0; k < pts.length - 1; k++) {
+                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
+                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+                    const nx = dy / len, ny = -dx / len, off = p.r * .38;
+                    c.strokeStyle = "rgba(254,202,202,.5)";
+                    c.lineWidth = Math.max(.6, p.r * .75);
+                    c.beginPath();
+                    c.moveTo(p.x + nx * off, p.y + ny * off);
+                    c.lineTo(q.x + nx * off, q.y + ny * off);
+                    c.stroke();
+                }
+                [B, F].forEach(c => { c.fillStyle = "#ef4444"; c.beginPath(); });
+                for (let k = 4; k < pts.length - 4; k += 6) {
+                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
+                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+                    const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;
+                    c.moveTo(p.x - ux * 4 + nx * p.r * .7, p.y - uy * 4 + ny * p.r * .7);
+                    c.lineTo(p.x - ux * 7 + nx * p.r * 1.85, p.y - uy * 7 + ny * p.r * 1.85);
+                    c.lineTo(p.x + ux * 3 + nx * p.r * .7, p.y + uy * 3 + ny * p.r * .7);
+                    c.closePath();
+                }
+                [B, F].forEach(c => c.fill());
+                [33, 98].forEach(idx => {
+                    const p = pts[SEG - idx], q = pts[SEG - idx + 1];
+                    if (!p || !q)
+                        return;
+                    const c = p.front ? F : B;
+                    const swing = Math.sin(clock / 190 + idx) * 3;
+                    c.save();
+                    c.translate(p.x, p.y);
+                    c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
+                    [-3, 2, 7].forEach(x => line(c, [0, p.r * .6, 4 + swing, p.r + 6, x + 3 + swing, p.r + 11], 1.4, "#ef4444"));
+                    c.restore();
+                });
             }
             drawO(B, F, head);
             const h = at(head), n = at(head - 5), c = h.front ? F : B;
-            const ang = Math.atan2(h.y - n.y, h.x - n.x), w = Math.sin(ms / 250) * 3;
-            // Frost breath: a puff every few seconds.
-            if (!still && ms % 3200 < 1300)
-                for (let k = 0; k < 2; k++) {
+            const rawAng = Math.atan2(h.y - n.y, h.x - n.x);
+            if (prevAng === null)
+                prevAng = rawAng;
+            let dAng = rawAng - prevAng;
+            while (dAng > Math.PI) dAng -= Math.PI * 2;
+            while (dAng < -Math.PI) dAng += Math.PI * 2;
+            prevAng += dAng * (still ? 1 : 1 - Math.exp(-dt / 55));
+            const ang = prevAng, w = Math.sin(clock / 250) * 3;
+            // Frost breath: a puff every few seconds, spawned and faded by elapsed time.
+            if (!still && clock % 3200 < 1300) {
+                iceAcc += dt * 0.026;
+                while (iceAcc >= 1) {
+                    iceAcc -= 1;
                     const a = ang + (Math.random() - 0.5) * 0.55, v = 1.1 + Math.random() * 1.3;
                     ice.push({ x: h.x + Math.cos(ang) * 19, y: h.y + Math.sin(ang) * 19, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, front: h.front });
                 }
+            }
             ice = ice.filter(p => p.life > 0);
             ice.forEach(p => {
                 const x = p.front ? F : B, r = 2 + (1 - p.life) * 8;
@@ -502,9 +604,9 @@ function Hero() {
                 x.beginPath();
                 x.arc(p.x, p.y, r, 0, 7);
                 x.fill();
-                p.x += p.vx;
-                p.y += p.vy;
-                p.life -= 0.028;
+                p.x += p.vx * dt / 16.7;
+                p.y += p.vy * dt / 16.7;
+                p.life -= dt / 950;
             });
             c.save();
             c.translate(h.x, h.y);
@@ -537,14 +639,36 @@ function Hero() {
             curve(`M24 -2 C32 ${10 - w} 20 ${22 + w} 2 ${19 - w} S-22 ${16 + w} -30 ${22 - w}`, 1, "#ef4444");
             curve(`M4 13 Q2 ${19 + w} -6 ${21 + w}`, 1.2, "#ef4444");
             c.restore();
-            if (!still)
+            schedule();
+        };
+        const schedule = () => {
+            if (running && visible && !still)
                 raf = requestAnimationFrame(draw);
         };
+        let observer = null;
         if (still)
             oImg.decode().then(() => draw(0));
-        else
-            raf = requestAnimationFrame(draw);
-        return () => cancelAnimationFrame(raf);
+        else {
+            schedule();
+            if ("IntersectionObserver" in window && back.current) {
+                observer = new IntersectionObserver(entries => {
+                    visible = entries[0].isIntersecting;
+                    if (visible) {
+                        last = 0;
+                        schedule();
+                    }
+                    else
+                        cancelAnimationFrame(raf);
+                }, { rootMargin: "120px" });
+                observer.observe(back.current);
+            }
+        }
+        return () => {
+            running = false;
+            cancelAnimationFrame(raf);
+            if (observer)
+                observer.disconnect();
+        };
     }, []);
     return (React.createElement("div", { className: "hero", role: "img", "aria-label": "Gacha Storm" },
         React.createElement("canvas", { ref: back, width: 800, height: 400, className: "layer", style: { zIndex: 0 } }),
@@ -652,6 +776,14 @@ function App() {
     const [tab, setTab] = useState("all");
     const [pick, setPick] = useState(null);
     const [page, setPage] = useState(null);
+    const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem("gacha-theme", theme); } catch (e) { }
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta)
+            meta.setAttribute("content", theme === "dark" ? "#070a12" : "#f8fafc");
+    }, [theme]);
     const dialog = useRef(null);
     const homeY = useRef(0);
     useEffect(() => { if (pick)
@@ -677,7 +809,15 @@ function App() {
     return (React.createElement("div", { className: "wrap" },
         React.createElement("nav", { className: "top" },
             React.createElement("button", { onClick: () => { homeY.current = 0; setPage(null); setTab("all"); setQ(""); window.scrollTo(0, 0); } }, React.createElement(Logo, null)),
-            React.createElement("a", { className: "help", href: `https://wa.me/${WHATSAPP}`, target: "_blank", rel: "noopener noreferrer" }, "24/7 Support")),
+            React.createElement("div", { className: "top-actions" },
+                React.createElement("button", { className: "theme-btn", type: "button", "aria-label": theme === "dark" ? "Switch to light mode" : "Switch to dark mode", "aria-pressed": theme === "dark", title: theme === "dark" ? "Light mode" : "Dark mode", onClick: () => setTheme(theme === "dark" ? "light" : "dark") },
+                    theme === "dark"
+                        ? React.createElement("svg", { key: "sun", viewBox: "0 0 24 24", width: 19, height: 19, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", "aria-hidden": true },
+                            React.createElement("circle", { cx: 12, cy: 12, r: 4 }),
+                            React.createElement("path", { d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" }))
+                        : React.createElement("svg", { key: "moon", viewBox: "0 0 24 24", width: 19, height: 19, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+                            React.createElement("path", { d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" }))),
+                React.createElement("a", { className: "help", href: `https://wa.me/${WHATSAPP}`, target: "_blank", rel: "noopener noreferrer" }, "24/7 Support"))),
         page ? React.createElement(PricePage, { game: page.game, v: page.v, back: goBack }) : (React.createElement("main", null,
             React.createElement(Hero, null),
             React.createElement("p", { className: "motto" }, "Built on trust, made for you."),
