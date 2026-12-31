@@ -336,6 +336,9 @@ html[data-theme="dark"] .flow-bg.on{opacity:.39}
 
 /* backdrop melt v2: reset mask compositing, feather finishes well inside the panel */
 .flow-bg{inset:-4% -3%;width:106%;height:108%;-webkit-mask-composite:source-over;mask-composite:add;-webkit-mask-image:radial-gradient(ellipse 88% 84% at 50% 50%,#000 36%,rgba(0,0,0,.55) 54%,transparent 70%);mask-image:radial-gradient(ellipse 88% 84% at 50% 50%,#000 36%,rgba(0,0,0,.55) 54%,transparent 70%)}
+
+/* backdrop melt v3: gradient radii sized so alpha reaches zero before every panel edge */
+.flow-bg{-webkit-mask-image:radial-gradient(ellipse 58% 54% at 50% 50%,#000 42%,rgba(0,0,0,.5) 62%,transparent 88%);mask-image:radial-gradient(ellipse 58% 54% at 50% 50%,#000 42%,rgba(0,0,0,.5) 62%,transparent 88%)}
 </style></head><body><div class="poster" aria-hidden="true"></div><div id="root"></div><script>const {useState,useEffect,useRef}=React;
 "use strict";
 const TRUST = ["Trusted Shop", "100% Safe", "24/7 Support", "Secured Delivery"];
