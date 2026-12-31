@@ -511,24 +511,8 @@ function Hero() {
     useEffect(() => {
         const B = back.current.getContext("2d"), F = front.current.getContext("2d");
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let raf = 0, born = -3400, bolts = [], key = "", path = [], total = 1;
-        let clock = 0, last = 0, prevAng = null, iceAcc = 0, visible = true, running = true, headDist = 0, headSpeed = 85;
+        let raf = 0, born = 0, bolts = [], key = "", path = [], total = 1;
         let ice = [];
-        const fireSprite = (stops) => {
-            const cv = document.createElement("canvas");
-            cv.width = cv.height = 64;
-            const g = cv.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-            stops.forEach(([o, col]) => gr.addColorStop(o, col));
-            g.fillStyle = gr;
-            g.fillRect(0, 0, 64, 64);
-            return cv;
-        };
-        const SMOKE = fireSprite([[0, "rgba(226,232,240,.85)"], [.45, "rgba(148,163,184,.45)"], [1, "rgba(100,116,139,0)"]]);
-        const FIRE = [
-            fireSprite([[0, "rgba(255,255,240,1)"], [.25, "rgba(255,214,64,.95)"], [.55, "rgba(249,115,22,.55)"], [1, "rgba(220,38,38,0)"]]),
-            fireSprite([[0, "rgba(255,237,180,.95)"], [.35, "rgba(251,146,60,.8)"], [.7, "rgba(234,88,12,.35)"], [1, "rgba(185,28,28,0)"]]),
-            fireSprite([[0, "rgba(254,215,170,.8)"], [.4, "rgba(220,38,38,.5)"], [1, "rgba(127,29,29,0)"]])
-        ];
         const oImg = new Image();
         oImg.src = O_IMG;
         const oDark = new Image();
@@ -544,7 +528,7 @@ function Hero() {
                 const a = grid[r][k], b = grid[r][k + 1], c = grid[r + 1][k + 1], d = grid[r + 1][k];
                 [[a, b, c], [a, c, d]].forEach(t => {
                     const x = (t[0][0] + t[1][0] + t[2][0]) / 3, y = (t[0][1] + t[1][1] + t[2][1]) / 3;
-                    shards.push({ t, x, y, vx: (x - OB.x - OB.w / 2) * 1.15 + (Math.random() - .5) * 22, vy: (y - OB.y - OB.h / 2) * .55 + (Math.random() - .6) * 15, spin: (Math.random() - .5) * 2.8 });
+                    shards.push({ t, x, y, vx: (x - OB.x - OB.w / 2) * 3 + (Math.random() - .5) * 60, vy: (y - OB.y - OB.h / 2) * 1.2 + (Math.random() - .6) * 40, spin: (Math.random() - .5) * 9 });
                 });
             }
         const logo = new Image();
@@ -559,7 +543,7 @@ function Hero() {
                 for (let k = 0; k < 3; k++)
                     [[g[r][k], g[r][k + 1], g[r + 1][k + 1]], [g[r][k], g[r + 1][k + 1], g[r + 1][k]]].forEach(t => {
                         const x = (t[0][0] + t[1][0] + t[2][0]) / 3, y = (t[0][1] + t[1][1] + t[2][1]) / 3;
-                        parts.push({ t, x, y, vx: (x - box.x - box.w / 2) * .65 + (Math.random() - .5) * 14, vy: (y - box.y - box.h / 2) * .4 + (Math.random() - .6) * 12, spin: (Math.random() - .5) * 2.4 });
+                        parts.push({ t, x, y, vx: (x - box.x - box.w / 2) * 1.2 + (Math.random() - .5) * 30, vy: (y - box.y - box.h / 2) * .8 + (Math.random() - .6) * 30, spin: (Math.random() - .5) * 8 });
                     });
             return { sx, sw, box, parts };
         });
@@ -572,7 +556,7 @@ function Hero() {
             parts.forEach(s => {
                 F.save();
                 F.shadowBlur = 0;
-                F.translate(s.x + (s.vx * out + Math.sin(t * 2.2 + s.y) * 1.6) * keep, s.y + (s.vy * out + 1.15 * Math.min(t, 4.5) ** 2) * keep);
+                F.translate(s.x + (s.vx * out + Math.sin(t * 3 + s.y) * 3) * keep, s.y + (s.vy * out + 3 * Math.min(t, 4.5) ** 2) * keep);
                 F.rotate(s.spin * out * keep);
                 F.translate(-s.x, -s.y);
                 F.beginPath();
@@ -587,32 +571,31 @@ function Hero() {
             if (!oImg.complete)
                 return;
             const t = still ? 99 : (((head - hit) % total) + total) % total / 85;
-            const oSrc = document.documentElement.dataset.theme === "dark" && oDark.complete ? oDark : oImg;
             if (head < hit || t > 5.8) {
                 drawPads(B, F, null);
                 B.shadowBlur = 0;
-                B.drawImage(oSrc, OB.x, OB.y, OB.w, OB.h);
+                B.drawImage(document.documentElement.dataset.theme === "dark" && oDark.complete ? oDark : oImg, OB.x, OB.y, OB.w, OB.h);
                 return;
             }
             const back = Math.max(0, Math.min(1, (t - 4.5) / 1.3)), keep = 1 - back * back * (3 - 2 * back);
-            const fall = Math.min(t, 4.5), out = (1 - Math.pow(1 - Math.min(fall / 2.2, 1), 3)) * .62 + fall * .03;
+            const fall = Math.min(t, 4.5), out = (1 - Math.exp(-3 * fall)) / 1.6 + fall * .07;
             drawPads(B, F, t, out, keep);
             shards.forEach(s => {
                 F.save();
                 F.shadowBlur = 0;
-                F.translate(s.x + (s.vx * out + Math.sin(t * 2.2 + s.y) * 1.6) * keep, s.y + (s.vy * out + 1.45 * Math.min(t, 4.5) ** 2) * keep);
+                F.translate(s.x + (s.vx * out + Math.sin(t * 3 + s.y) * 3) * keep, s.y + (s.vy * out + 4 * Math.min(t, 4.5) ** 2) * keep);
                 F.rotate(s.spin * out * keep);
                 F.translate(-s.x, -s.y);
                 F.beginPath();
                 s.t.forEach((p, i) => i ? F.lineTo(p[0], p[1]) : F.moveTo(p[0], p[1]));
                 F.closePath();
                 F.clip();
-                F.drawImage(oSrc, OB.x, OB.y, OB.w, OB.h);
+                F.drawImage(document.documentElement.dataset.theme === "dark" && oDark.complete ? oDark : oImg, OB.x, OB.y, OB.w, OB.h);
                 F.restore();
             });
             if (t < .35) {
                 const g = F.createRadialGradient(O.x, O.y, 0, O.x, O.y, 20 + t * 130);
-                g.addColorStop(0, `rgba(255,255,255,${.25 * (1 - t / .35)})`);
+                g.addColorStop(0, `rgba(255,255,255,${.9 * (1 - t / .35)})`);
                 g.addColorStop(1, "rgba(239,68,68,0)");
                 F.fillStyle = g;
                 F.fillRect(0, 0, 400, 200);
@@ -626,8 +609,8 @@ function Hero() {
             key = ox + "," + oy;
             path = [];
             let d = 0;
-            const W = [[24, 118], [92, 56], [ox - 72, oy + 44], [ox - 36, oy + 22], [ox, oy], [ox + 22, oy - 34], [ox + 52, oy - 66], [338, 18], [374, 58], [368, 112], [302, 154], [185, 168], [112, 150], [45, 168]];
-            const layer = [true, false, false, false, true, true, true, false, false, false, true, false, false, true];
+            const W = [[24, 118], [92, 56], [ox - 72, oy + 44], [ox - 36, oy + 22], [ox, oy], [ox + 22, oy - 34], [ox + 52, oy - 66], [366, 22], [300, 8], [185, 45], [112, 150], [45, 168]];
+            const layer = [true, false, false, false, true, true, true, false, false, true, false, true];
             W.forEach((_, k) => {
                 const [a, b, c, e] = [-1, 0, 1, 2].map(j => W[(k + j + W.length) % W.length]);
                 for (let n = 0; n < 40; n++) {
@@ -639,7 +622,7 @@ function Hero() {
                     path.push({ x, y, front: layer[k], d });
                 }
             });
-            for (let pass = 0; pass < 4; pass++) {
+            for (let pass = 0; pass < 2; pass++) {
                 const old = path.map(p => [p.x, p.y]), N = old.length;
                 path.forEach((p, i) => { let x = 0, y = 0; for (let j = -12; j <= 12; j++) {
                     const q = old[(i + j + N) % N];
@@ -685,334 +668,117 @@ function Hero() {
             return pts;
         };
         const draw = (ms) => {
-            const dt = last ? Math.min(50, Math.max(0, ms - last)) : 16.7;
-            last = ms;
-            if (!still)
-                clock += dt;
             build();
             [B, F].forEach(c => { c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 400, 200); c.shadowColor = "#b91c1c"; c.shadowBlur = 4; c.globalAlpha = 1; });
             { // lightning running around the thunder's dark outline
-                const P = [[217.9, 65.3], [212.3, 65.3], [210.1, 67.0], [196.1, 91.0], [196.1, 96.6], [197.8, 97.2], [196.1, 100.6], [196.6, 107.8], [201.1, 108.4], [198.3, 119.0], [198.3, 124.6], [205.0, 125.2], [205.0, 123.0], [209.0, 119.6], [217.9, 103.9], [217.9, 98.3], [216.2, 97.8], [218.5, 93.8], [217.9, 87.1], [214.0, 86.6], [217.9, 72.0]], t = still ? 0 : clock / 1000;
-                const trace = () => { F.beginPath(); P.forEach((p, i) => { i ? F.lineTo(p[0], p[1]) : F.moveTo(p[0], p[1]); }); F.closePath(); };
+                const P = [[217.9, 65.3], [212.3, 65.3], [210.1, 67.0], [196.1, 91.0], [196.1, 96.6], [197.8, 97.2], [196.1, 100.6], [196.6, 107.8], [201.1, 108.4], [198.3, 119.0], [198.3, 124.6], [205.0, 125.2], [205.0, 123.0], [209.0, 119.6], [217.9, 103.9], [217.9, 98.3], [216.2, 97.8], [218.5, 93.8], [217.9, 87.1], [214.0, 86.6], [217.9, 72.0]], t = still ? 0 : ms / 1000;
+                const trace = () => { F.beginPath(); P.forEach((p, i) => { const j = still ? 0 : (Math.random() - .5) * 1.4; i ? F.lineTo(p[0] + j, p[1] + j) : F.moveTo(p[0], p[1]); }); F.closePath(); };
                 const len = P.reduce((s, p, i) => s + Math.hypot(p[0] - P[(i + 1) % P.length][0], p[1] - P[(i + 1) % P.length][1]), 0);
-                F.save(); F.lineJoin = "round"; F.lineCap = "round"; F.shadowColor = "#38bdf8"; F.shadowBlur = 8;
-                F.strokeStyle = "#7dd3fc"; F.lineWidth = 1; F.globalAlpha = .55 + .35 * Math.sin(t * 9) * Math.sin(t * 3.7); trace(); F.stroke();
+                F.save(); F.lineJoin = "round"; F.lineCap = "round"; F.shadowColor = "#38bdf8"; F.shadowBlur = 14;
+                F.strokeStyle = "#7dd3fc"; F.lineWidth = 1; F.globalAlpha = Math.sin(t * 23) * Math.sin(t * 7) > .2 ? .9 : .25; trace(); F.stroke();
                 F.globalAlpha = 1; F.setLineDash([len * .3, len * .7]); F.lineDashOffset = -t * len * .8;
                 F.lineWidth = 2.6; trace(); F.stroke(); F.strokeStyle = "#fff"; F.lineWidth = 1.1; F.stroke();
                 F.restore();
             }
-            if (clock - born > 3400) {
-                born = clock;
+            if (ms - born > 2400) {
+                born = ms;
                 bolts = [bolt(30, 10), bolt(372, 390)];
             }
-            const flash = still ? 0 : Math.pow(Math.max(0, 1 - (clock - born) / 750), 2);
+            const flash = still ? 0 : 1 - (ms - born) / 350;
             if (flash > 0)
                 bolts.forEach(p => line(B, p, 1, `rgba(248,113,113,${flash * 0.55})`));
-            if (!still && path.length) {
-                const a1 = at(headDist + 14), a0 = at(headDist - 14);
-                const b1 = at(headDist + 30), b0 = at(headDist + 2);
-                let turn = Math.atan2(b1.y - b0.y, b1.x - b0.x) - Math.atan2(a1.y - a0.y, a1.x - a0.x);
-                while (turn > Math.PI) turn -= Math.PI * 2;
-                while (turn < -Math.PI) turn += Math.PI * 2;
-                const target = 85 * (1 - .5 * Math.min(1, Math.abs(turn) / .55));
-                headSpeed += (target - headSpeed) * (1 - Math.exp(-dt / 240));
-                headDist += headSpeed * dt / 1000;
-            }
-            const head = still ? total * 0.42 : headDist;
-            {
-                const SEG = 150, STEP = 2.5, pts = [];
-                for (let i = SEG; i >= 0; i--) {
-                    const p = at(head - i * STEP);
-                    pts.push({ x: p.x, y: p.y, front: p.front, i, r: 3.1 + 6.4 * Math.pow(1 - i / SEG, 0.5) });
-                }
-                const shade = (i) => {
-                    const u = 1 - i / SEG;
-                    const mix = (a, b, k) => Math.round(a + (b - a) * k);
-                    const c = u < .55
-                        ? [mix(127, 220, u / .55), mix(29, 38, u / .55), mix(29, 38, u / .55)]
-                        : [mix(220, 248, (u - .55) / .45), mix(38, 113, (u - .55) / .45), mix(38, 113, (u - .55) / .45)];
-                    return `rgb(${c[0]},${c[1]},${c[2]})`;
-                };
-                [B, F].forEach(c => { c.shadowBlur = 0; c.lineCap = "round"; c.lineJoin = "round"; });
-                // flowing red ribbons trailing the body, like the reference art
-                [0, 1].forEach(rb => {
-                    for (let k = 6; k < pts.length - 8; k += 4) {
-                        const p = pts[k], q = pts[k + 4], c = p.front ? F : B;
-                        const wave = Math.sin(clock / 340 + k / 9 + rb * 2.4) * 9;
-                        const wave2 = Math.sin(clock / 340 + (k + 4) / 9 + rb * 2.4) * 9;
-                        c.strokeStyle = rb ? "rgba(220,38,38,.34)" : "rgba(185,28,28,.42)";
-                        c.lineWidth = 3.4 * (1 - k / pts.length) + .7;
-                        c.beginPath();
-                        c.moveTo(p.x + wave * .4, p.y + p.r + 5 + wave);
-                        c.lineTo(q.x + wave2 * .4, q.y + q.r + 5 + wave2);
-                        c.stroke();
-                    }
-                });
-                for (let k = 0; k < pts.length - 1; k++) {
-                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
-                    c.strokeStyle = "rgba(69,10,10,.9)";
-                    c.lineWidth = p.r * 2 + 2.4;
-                    c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
-                }
-                for (let k = 0; k < pts.length - 1; k++) {
-                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
-                    c.strokeStyle = shade(p.i);
-                    c.lineWidth = p.r * 2;
+            const head = still ? total * 0.42 : ms * 0.085;
+            for (let i = 120; i >= 1; i--) {
+                const d = head - i * 3.1, p = at(d), q = at(d + 3.1), c = p.front ? F : B;
+                const r = 1 + 6.2 * Math.pow(1 - i / 120, 0.6);
+                c.save();
+                c.translate(p.x, p.y);
+                c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
+                if (i % 5 === 0) {
+                    c.fillStyle = "#ef4444";
                     c.beginPath();
-                    c.moveTo(p.x, p.y);
-                    c.lineTo(q.x, q.y);
-                    c.stroke();
-                }
-                for (let k = 0; k < pts.length - 1; k++) {
-                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
-                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
-                    const nx = dy / len, ny = -dx / len, off = p.r * .38;
-                    c.strokeStyle = "rgba(254,202,202,.5)";
-                    c.lineWidth = Math.max(.6, p.r * .75);
-                    c.beginPath();
-                    c.moveTo(p.x + nx * off, p.y + ny * off);
-                    c.lineTo(q.x + nx * off, q.y + ny * off);
-                    c.stroke();
-                }
-                // belly plates: pale segmented underside
-                for (let k = 2; k < pts.length - 2; k += 3) {
-                    const p = pts[k], q = pts[k + 2], c = p.front ? F : B;
-                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
-                    const nx = dy / len, ny = -dx / len, off = p.r * .42;
-                    c.strokeStyle = "rgba(254,243,199,.45)";
-                    c.lineWidth = Math.max(.6, p.r * .6);
-                    c.beginPath();
-                    c.moveTo(p.x - nx * off, p.y - ny * off);
-                    c.lineTo(q.x - nx * off, q.y - ny * off);
-                    c.stroke();
-                }
-                // scale chevrons across the back
-                for (let k = 5; k < pts.length - 5; k += 5) {
-                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
-                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
-                    const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;
-                    c.strokeStyle = "rgba(127,29,29,.38)";
-                    c.lineWidth = 1;
-                    c.beginPath();
-                    c.moveTo(p.x - ux * 2.5 + nx * p.r * .78, p.y - uy * 2.5 + ny * p.r * .78);
-                    c.lineTo(p.x + ux * 2, p.y + uy * 2);
-                    c.lineTo(p.x - ux * 2.5 - nx * p.r * .78, p.y - uy * 2.5 - ny * p.r * .78);
-                    c.stroke();
-                }
-                // dorsal fin membrane between the spines
-                [B, F].forEach(c => { c.fillStyle = "rgba(254,202,202,.30)"; c.beginPath(); });
-                for (let k = 4; k < pts.length - 10; k += 6) {
-                    const p = pts[k], q = pts[k + 6], c = p.front ? F : B;
-                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
-                    const nx = dy / len, ny = -dx / len;
-                    c.moveTo(p.x + nx * p.r * .8, p.y + ny * p.r * .8);
-                    c.lineTo(p.x - dx * .18 + nx * p.r * 1.9, p.y - dy * .18 + ny * p.r * 1.9);
-                    c.lineTo(q.x + nx * q.r * .8, q.y + ny * q.r * .8);
-                    c.closePath();
-                }
-                [B, F].forEach(c => c.fill());
-                // tail fin tuft
-                {
-                    const p = pts[0], q = pts[6], c = p.front ? F : B;
-                    const dx = p.x - q.x, dy = p.y - q.y, len = Math.hypot(dx, dy) || 1;
-                    const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;
-                    const sway = Math.sin(clock / 210) * 2.5;
-                    c.fillStyle = "rgba(239,68,68,.9)";
-                    c.beginPath();
-                    c.moveTo(p.x, p.y);
-                    c.quadraticCurveTo(p.x + ux * 10 + nx * (7 + sway), p.y + uy * 10 + ny * (7 + sway), p.x + ux * 17 + nx * sway, p.y + uy * 17 + ny * sway);
-                    c.quadraticCurveTo(p.x + ux * 10 - nx * (7 - sway), p.y + uy * 10 - ny * (7 - sway), p.x, p.y);
+                    c.moveTo(-4, -r * 0.7);
+                    c.lineTo(-7, -r * 1.8);
+                    c.lineTo(3, -r * 0.7);
                     c.fill();
                 }
-                [B, F].forEach(c => { c.fillStyle = "#ef4444"; c.beginPath(); });
-                for (let k = 4; k < pts.length - 4; k += 6) {
-                    const p = pts[k], q = pts[k + 1], c = p.front ? F : B;
-                    const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
-                    const ux = dx / len, uy = dy / len, nx = uy, ny = -ux;
-                    c.moveTo(p.x - ux * 4 + nx * p.r * .7, p.y - uy * 4 + ny * p.r * .7);
-                    c.lineTo(p.x - ux * 9 + nx * p.r * 2.35, p.y - uy * 9 + ny * p.r * 2.35);
-                    c.lineTo(p.x + ux * 3 + nx * p.r * .7, p.y + uy * 3 + ny * p.r * .7);
-                    c.closePath();
-                }
-                [B, F].forEach(c => c.fill());
-                // Japanese dragon legs: two pairs, far leg darker, near leg detailed
-                // with thigh, shin, foot and four curved claws, paddling as it flies.
-                [30, 100].forEach(idx => {
-                    const p = pts[SEG - idx], q = pts[SEG - idx + 1];
-                    if (!p || !q)
-                        return;
-                    const c = p.front ? F : B;
-                    const ang2 = Math.atan2(q.y - p.y, q.x - p.x);
-                    const leg = (phase, sc, col, dark, ox, oy) => {
-                        const swing = Math.sin(clock / 230 + phase) * .38;
-                        c.save();
-                        c.translate(p.x, p.y);
-                        c.rotate(ang2);
-                        c.translate(ox, oy);
-                        c.scale(sc, sc);
-                        c.rotate(swing * .5);
-                        // thigh
-                        c.fillStyle = col;
-                        c.beginPath();
-                        c.moveTo(-4, p.r * .25);
-                        c.quadraticCurveTo(10, p.r * .5, 9, p.r + 8);
-                        c.quadraticCurveTo(4, p.r + 11, -2, p.r + 8);
-                        c.quadraticCurveTo(-5, p.r * .7, -4, p.r * .25);
-                        c.fill();
-                        // tapered shin down to the foot
-                        c.fillStyle = col;
-                        c.beginPath();
-                        c.moveTo(1, p.r + 6);
-                        c.quadraticCurveTo(7, p.r + 9, 3.5 + swing * 7, p.r + 16);
-                        c.quadraticCurveTo(1 + swing * 7, p.r + 18, -1.5 + swing * 7, p.r + 16);
-                        c.quadraticCurveTo(-2, p.r + 10, 1, p.r + 6);
-                        c.fill();
-                        line(c, [4, p.r + 8, 1.5 + swing * 7, p.r + 15], 1.5, dark);
-                        // foot with four toes + ivory claws
-                        const fx = 1 + swing * 7, fy = p.r + 16;
-                        [-7, -2.5, 2, 6.5].forEach((tx, ti) => {
-                            line(c, [fx, fy, fx + tx, fy + 4.5 - Math.abs(ti - 1.5)], 3.2, col);
-                            line(c, [fx + tx, fy + 4.5 - Math.abs(ti - 1.5), fx + tx * 1.35, fy + 8 - Math.abs(ti - 1.5)], 1.5, "#fff7ed");
-                        });
-                        c.restore();
-                    };
-                    leg(idx + 2.4, 1.28, "#991b1b", "#7f1d1d", -6, -2);
-                    leg(idx, 1.62, "#dc2626", "#f87171", 0, 0);
-                });
+                if (i === 26 || i === 78)
+                    [-3, 2, 7].forEach(x => line(c, [0, r * 0.6, 4, r + 6, x + 3, r + 11], 1.4, "#ef4444"));
+                const g = c.createLinearGradient(0, -r, 0, r);
+                g.addColorStop(0, "#fecaca");
+                g.addColorStop(0.45, "#dc2626");
+                g.addColorStop(1, "#7f1d1d");
+                c.fillStyle = g;
+                c.beginPath();
+                c.arc(0, 0, r, 0, 7);
+                c.fill();
+                c.shadowBlur = 0;
+                line(c, [-1, -r * 0.6, 2, 0, -1, r * 0.6], 0.6, "#ffffff55");
+                c.restore();
             }
             drawO(B, F, head);
-            const h = at(head), n = at(head - 12), c = h.front ? F : B;
-            const rawAng = Math.atan2(h.y - n.y, h.x - n.x);
-            if (prevAng === null)
-                prevAng = rawAng;
-            let dAng = rawAng - prevAng;
-            while (dAng > Math.PI) dAng -= Math.PI * 2;
-            while (dAng < -Math.PI) dAng += Math.PI * 2;
-            prevAng += dAng * (still ? 1 : 1 - Math.exp(-dt / 95));
-            const ang = prevAng, w = Math.sin(clock / 250) * 3;
-            // Breath: every few seconds the dragon inhales, then exhales a hazy
-            // smoke stream from its nostrils — no continuous fire.
-            const cycle = still ? 9 : (clock % 4600) / 1000;
-            const exhale = cycle > .55 && cycle < 2.1 ? Math.sin((cycle - .55) / 1.55 * Math.PI) : 0;
-            const fireI = exhale * .35;
-            const mx = h.x + Math.cos(ang) * 23, my = h.y + Math.sin(ang) * 23;
-            if (!still && exhale > 0) {
-                iceAcc += dt * 0.085 * exhale;
-                while (iceAcc >= 1 && ice.length < 160) {
-                    iceAcc -= 1;
-                    const side = Math.random() < .5 ? -1 : 1;
-                    const px2 = -Math.sin(ang) * side * 3.2, py2 = Math.cos(ang) * side * 3.2;
-                    const a = ang + side * .16 + (Math.random() - .5) * .22;
-                    const v = 1.15 + Math.random() * 1.15;
-                    ice.push({ x: mx + px2, y: my + py2, vx: Math.cos(a) * v, vy: Math.sin(a) * v + .12, life: 1, decay: 1700 + Math.random() * 1100, size: 4.2 + Math.random() * 4.6, seed: Math.random() * 9, front: h.front });
+            const h = at(head), n = at(head - 5), c = h.front ? F : B;
+            const ang = Math.atan2(h.y - n.y, h.x - n.x), w = Math.sin(ms / 250) * 3;
+            // Frost breath: a puff every few seconds.
+            if (!still && ms % 3200 < 1300)
+                for (let k = 0; k < 2; k++) {
+                    const a = ang + (Math.random() - 0.5) * 0.55, v = 1.1 + Math.random() * 1.3;
+                    ice.push({ x: h.x + Math.cos(ang) * 19, y: h.y + Math.sin(ang) * 19, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, front: h.front });
                 }
-                if (iceAcc > 3) iceAcc = 3;
-            }
             ice = ice.filter(p => p.life > 0);
             ice.forEach(p => {
-                const x = p.front ? F : B;
-                const age = 1 - p.life;
-                const r = p.size * (0.7 + age * 3.4);
-                x.save();
-                x.shadowBlur = 0;
-                x.globalAlpha = Math.sin(Math.min(1, age * 3) * Math.PI / 2) * p.life * .52;
-                x.drawImage(SMOKE, p.x - r, p.y - r, r * 2, r * 2);
-                x.restore();
-                const drag = Math.exp(-dt / 900);
-                p.vx *= drag; p.vy = p.vy * drag - dt * 0.00035;
-                p.x += (p.vx + Math.sin(clock / 260 + p.seed) * .3) * dt / 16.7;
-                p.y += (p.vy + Math.cos(clock / 310 + p.seed) * .18) * dt / 16.7;
-                p.life -= dt / p.decay;
+                const x = p.front ? F : B, r = 2 + (1 - p.life) * 8;
+                const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+                g.addColorStop(0, `rgba(255,255,255,${p.life * 0.6})`);
+                g.addColorStop(0.5, `rgba(239,68,68,${p.life * 0.35})`);
+                g.addColorStop(1, "rgba(239,68,68,0)");
+                x.fillStyle = g;
+                x.beginPath();
+                x.arc(p.x, p.y, r, 0, 7);
+                x.fill();
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.028;
             });
             c.save();
             c.translate(h.x, h.y);
             c.rotate(ang);
             if (Math.cos(ang) < 0)
                 c.scale(1, -1);
-            c.scale(1.08, 1.08);
+            c.scale(0.82, 0.82);
             const shape = (d, fill) => { c.fillStyle = fill; c.fill(new Path2D(d)); };
             const curve = (d, width, color) => { c.strokeStyle = color; c.lineWidth = width; c.lineCap = "round"; c.stroke(new Path2D(d)); };
-            // layered flame mane, back to front
-            const maneCols = ["rgba(255,251,235,.97)", "rgba(254,243,199,.97)", "rgba(255,247,220,.95)", "rgba(254,243,199,.97)", "rgba(255,251,235,.95)"];
-            [[-2,-15,-36,-34,-58,-26,-30,-10],[-6,-9,-42,-20,-64,-8,-33,0],[-8,-1,-44,-2,-66,12,-34,8],[-7,7,-38,20,-56,34,-28,14],[-2,12,-26,30,-40,44,-18,18]].forEach((m,i)=>{
-                shape(`M${m[0]} ${m[1]} Q${m[2]} ${m[3]+w} ${m[4]} ${m[5]-w} Q${m[6]} ${m[7]} ${m[0]-4} ${m[1]+7}Z`, maneCols[i%5]);
-            });
-            // red flame tips over the cream mane
-            [[-6,-10,-30,-22,-46,-16],[-8,0,-34,2,-50,10],[-5,9,-28,20,-42,28]].forEach(m=>{
-                shape(`M${m[0]} ${m[1]} Q${m[2]} ${m[3]+w} ${m[4]} ${m[5]-w} Q${m[2]+8} ${m[3]+12} ${m[0]-2} ${m[1]+6}Z`, "rgba(220,38,38,.88)");
-            });
-            // ear fin
-            shape("M-6 -6 Q-20 -16 -27 -13 Q-18 -5 -19 2 Q-12 0 -7 3Z", "rgba(254,202,202,.75)");
-            curve("M-7 -5 Q-17 -11 -25 -12 M-8 -1 Q-16 -3 -19 1", .8, "rgba(185,28,28,.8)");
-            // branched golden horns with ridges
-            curve("M1 -11 C-3 -28 -10 -42 -24 -54 M-8 -32 C-8 -39 -11 -45 -17 -50 M-15 -44 C-19 -49 -25 -52 -31 -52", 3.4, "#292524");
-            curve("M1 -11 C-3 -28 -10 -42 -24 -54", 1.3, "#78716c");
-            curve("M8 -12 C7 -27 2 -40 -8 -52 M3 -33 C0 -40 -4 -45 -10 -48", 2.6, "#44403c");
-            curve("M8 -12 C7 -27 2 -40 -8 -52", 1, "#a8a29e");
-            const skin = c.createLinearGradient(0, -16, 0, 15);
-            skin.addColorStop(0, "#ffe4e6");
-            skin.addColorStop(0.32, "#f87171");
-            skin.addColorStop(0.68, "#dc2626");
-            skin.addColorStop(1, "#7f1d1d");
-            // skull + snout with brow ridge
-            shape("M-13 -7 C-8 -16 2 -19 10 -13 C15 -10 19 -13 25 -12 C32 -11 35 -6 31 -3 C25 0 16 -1 9 1 L-3 5 L-13 8 C-16 3 -16 -2 -13 -7Z", skin);
-            shape("M-2 -14 Q7 -18 14 -12 Q6 -10 -2 -11Z", "rgba(254,226,226,.85)");
-            // cheek spikes
-            shape("M-11 1 L-24 6 L-11 8Z M-9 7 L-20 15 L-7 12Z", "#fef3c7");
-            // lower jaw + tongue
-            shape("M-9 5 C2 4 12 6 26 9 C23 15 12 17 2 15 C-5 13 -10 10 -11 7Z", skin);
-            shape("M8 8 Q17 7 24 10 Q17 13 9 12Z", "#be123c");
-            if (fireI > 0) { c.save(); c.globalCompositeOperation = "lighter"; const mg = c.createRadialGradient(22, 3, 0, 22, 3, 11); mg.addColorStop(0, `rgba(255,220,120,${.8 * fireI})`); mg.addColorStop(.55, `rgba(249,115,22,${.5 * fireI})`); mg.addColorStop(1, "rgba(220,38,38,0)"); c.fillStyle = mg; c.beginPath(); c.ellipse(22, 3, 11, 5.5, 0, 0, 7); c.fill(); c.restore(); }
-            // two rows of fangs
-            shape("M9 -1 L11.5 5 L14 -1Z M16 -1.5 L18.5 5.5 L21 -2Z M23 -2 L25.5 4 L28 -3Z", "#ffffff");
-            shape("M12 9 L14 3.5 L16 9.5Z M19 10 L21 4.5 L23 10Z", "#fff7ed");
-            // snout scales + nostril
-            curve("M14 -8 Q19 -10 24 -8 M15 -4 Q20 -6 26 -5 M6 -11 Q11 -13 16 -11", .9, "rgba(127,29,29,.55)");
-            shape("M27 -8.6 a1.7 1.7 0 1 0 .1 0Z", "#450a0a");
-            shape("M26.4 -9.2 a.6 .6 0 1 0 .1 0Z", "#fca5a5");
-            // fierce brow + glowing amber eye with slit pupil
-            curve("M-1 -10 Q7 -16 15 -9", 2.6, "#7f1d1d");
-            c.save(); c.shadowColor = "#f59e0b"; c.shadowBlur = 9;
-            shape("M1 -6.5 Q7 -11 13.5 -6.5 Q7 -2.5 1 -6.5Z", "#fbbf24");
+            // flowing mane
+            [`M-6 -8 Q-20 ${-18 + w} -36 ${-12 - w} Q-22 -9 -14 -3Z`, `M-8 -2 Q-24 ${-4 - w} -40 ${2 + w} Q-24 2 -12 4Z`, `M-7 5 Q-20 ${14 + w} -34 ${16 - w} Q-18 9 -8 9Z`].forEach(d => shape(d, "rgba(239,68,68,0.85)"));
+            // branched horns
+            curve("M0 -10 C-6 -22 -16 -26 -30 -27 M-12 -22 C-12 -28 -15 -31 -19 -34", 2.6, "#7f1d1d");
+            curve("M7 -11 C4 -20 -2 -25 -10 -30", 1.8, "#ef4444");
+            const skin = c.createLinearGradient(0, -14, 0, 13);
+            skin.addColorStop(0, "#fecaca");
+            skin.addColorStop(0.4, "#ef4444");
+            skin.addColorStop(1, "#991b1b");
+            shape("M-11 -8 C-5 -15 4 -16 10 -10 C16 -8 20 -12 26 -11 C32 -9 33 -4 29 -2 C23 0 15 -1 9 1 L-2 4 L-11 7Z", skin);
+            shape("M-8 5 C2 4 10 6 24 9 C20 14 10 15 2 13 C-4 12 -8 10 -10 7Z", skin);
+            shape("M11 0 L13 5 L15 0Z M17 -0.5 L19 4 L21 -1Z M24 -1 L26 3 L28 -2Z M14 7 L16 3 L18 8Z M20 8 L22 4 L23 9Z", "#ffffff");
+            curve("M0 -9 Q6 -14 13 -8", 1.8, "#7f1d1d");
+            c.shadowColor = "#ffffff";
+            c.shadowBlur = 8;
+            shape("M2 -6 Q7 -10 12 -6 Q7 -3 2 -6Z", "#ffffff");
+            c.shadowBlur = 0;
+            shape("M7 -8.4 Q8.6 -6 7 -4 Q5.6 -6 7 -8.4Z", "#14062e");
+            shape("M26 -8 a1.4 1.4 0 1 0 0.1 0Z", "#14062e");
+            curve(`M25 -5 C34 ${-10 + w} 24 ${-24 - w} 6 ${-22 + w} S-20 ${-14 - w} -26 ${-20 + w}`, 1, "#ef4444");
+            curve(`M24 -2 C32 ${10 - w} 20 ${22 + w} 2 ${19 - w} S-22 ${16 + w} -30 ${22 - w}`, 1, "#ef4444");
+            curve(`M4 13 Q2 ${19 + w} -6 ${21 + w}`, 1.2, "#ef4444");
             c.restore();
-            shape("M7.2 -9.4 Q8.8 -6.5 7.2 -3.8 Q5.8 -6.5 7.2 -9.4Z", "#1c0a00");
-            shape("M5.6 -8.2 a1 1 0 1 0 .1 0Z", "#ffffff");
-            curve(`M12 -9 Q2 -17 -14 ${-19 + w} M13 -7 Q4 -13 -10 ${-14 - w}`, 1.6, "#fff7ed");
-            // long flowing whiskers + beard
-            curve(`M26 -5 C36 ${-12 + w} 26 ${-28 - w} 4 ${-26 + w} S-24 ${-16 - w} -34 ${-24 + w}`, 1.3, "#fca5a5");
-            curve(`M25 -1 C36 ${8 - w} 24 ${24 + w} 0 ${21 - w} S-26 ${18 + w} -36 ${26 - w}`, 1.3, "#f87171");
-            curve(`M6 14 Q3 ${22 + w} -8 ${25 + w} M12 14 Q12 ${21 - w} 4 ${26 + w}`, 1.4, "#dc2626");
-            c.restore();
-            schedule();
-        };
-        const schedule = () => {
-            if (running && visible && !still)
+            if (!still)
                 raf = requestAnimationFrame(draw);
         };
-        let observer = null;
         if (still)
             oImg.decode().then(() => draw(0));
-        else {
-            schedule();
-            if ("IntersectionObserver" in window && back.current) {
-                observer = new IntersectionObserver(entries => {
-                    visible = entries[0].isIntersecting;
-                    if (visible) {
-                        last = 0;
-                        schedule();
-                    }
-                    else
-                        cancelAnimationFrame(raf);
-                }, { rootMargin: "120px" });
-                observer.observe(back.current);
-            }
-        }
-        return () => {
-            running = false;
-            cancelAnimationFrame(raf);
-            if (observer)
-                observer.disconnect();
-        };
+        else
+            raf = requestAnimationFrame(draw);
+        return () => cancelAnimationFrame(raf);
     }, []);
     return (React.createElement("div", { className: "hero", role: "img", "aria-label": "Gacha Storm" },
         React.createElement("canvas", { ref: back, width: 800, height: 400, className: "layer", style: { zIndex: 0 } }),
